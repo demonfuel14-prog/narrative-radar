@@ -5,75 +5,75 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narrative Radar</title>
 <meta name="description" content="A live 3D radar of the themes new Pump.fun launches are clustering around, and the words no theme has caught yet.">
-<meta name="theme-color" content="#050d11">
+<meta name="theme-color" content="#cfdfe1">
 <meta property="og:title" content="Narrative Radar">
 <meta property="og:description" content="See what new Pump.fun launches are clustering around, as it happens.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demonfuel14-prog.github.io/narrative-radar/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23081a21' stroke='%235ee6c9' stroke-width='2'/%3E%3Cpath d='M16 16L27 7' stroke='%235ee6c9' stroke-width='2'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23ffb35c'/%3E%3C/svg%3E">
+<link rel="icon" id="fav" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
 <style>
-:root{color-scheme:dark;--bg:#050d11;--deep:#0a1c22;--line:#1d3c43;--ink:#eaf6f4;--soft:#a3c4c1;--mint:#5ee6c9;--amber:#ffb35c}
+:root{color-scheme:light;--bg:#cfdfe1;--deep:#e6eeed;--pop:#f1f5f3;--line:#a3bcc1;--ink:#14293a;--soft:#466072;--sel:#a8144f;--on:#fff4f6;--selt:#a8144f;--hot:#9c3d06;--onhot:#fff4e8;--chip:#f4f8f6f2;--well:#14293a14;--g1:#ffffffb8;--g2:#ffffff70;--shine:#fff;--sh:#2b4c5a38}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;background:var(--bg)}
-body{margin:0;color:var(--ink);font:400 16px/1.55 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 h1,h2,p,dl,dd{margin:0}
-h2{font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h2{font-weight:700;font-stretch:110%;font-size:clamp(24px,2.6vw,36px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
 button,input{font:inherit;color:inherit}
-button,.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ffffff14;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .12s}
+button,.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .12s}
 button:active{transform:scale(.97)}
-@media(hover:hover){button:hover{background:#ffffff24}}
+@media(hover:hover){button:hover{background:color-mix(in srgb,var(--ink) 17%,transparent)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.solid,.btn.solid{background:var(--mint);color:#04211d}
-@media(hover:hover){.solid:hover{background:#8af0da}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.solid,.btn.solid{background:var(--sel);color:var(--on)}
+@media(hover:hover){.solid:hover{background:color-mix(in srgb,var(--sel) 85%,var(--ink))}}
 
-.glass{background:linear-gradient(180deg,#b8f5ea1f,#0a1c2238 45%,#0a1c2259);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff1c,inset 0 0 0 1px #ffffff14,0 18px 44px #0008}
+.glass{background:linear-gradient(180deg,var(--g1),var(--g2));backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 var(--shine),inset 0 0 0 1px color-mix(in srgb,var(--ink) 11%,transparent),0 16px 38px var(--sh)}
 #bar{position:fixed;z-index:10;top:14px;left:50%;translate:-50% 0;width:min(1240px,calc(100% - 28px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:7px 8px 7px 16px;border-radius:19px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none;justify-self:start;white-space:nowrap}
-.logo svg{width:28px;fill:none;stroke:var(--mint);stroke-width:2}.logo circle:nth-of-type(2){opacity:.4}.logo .dot{fill:var(--amber);stroke:none}
-.seg{display:flex;gap:2px;padding:3px;border-radius:13px;background:#02090c73}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-stretch:115%;font-size:17px;letter-spacing:-.045em;color:inherit;text-decoration:none;justify-self:start;white-space:nowrap}
+.logo svg{width:32px;height:32px;fill:currentColor}
+.seg{display:flex;gap:2px;padding:3px;border-radius:13px;background:var(--well)}
 .seg button{background:none;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#07181c}
-.tools{justify-self:end;display:flex;gap:4px}.tools button{background:none;padding:0 13px}.tools #share{background:var(--mint);color:#04211d}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{justify-self:end;display:flex;gap:4px}.tools button{background:none;padding:0 13px}.tools #share{background:var(--sel);color:var(--on)}
 
 #stage{position:relative;height:clamp(700px,100svh,1000px);overflow:clip}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s}.ready #gl{opacity:1}#labels{opacity:0;transition:opacity .5s 1.1s}.ready #labels{opacity:1}#gl:active{cursor:grabbing}
 #intro{position:absolute;top:104px;left:max(28px,calc(50% - 606px));width:min(440px,40%);pointer-events:none}#intro button{pointer-events:auto;margin-top:16px}
 #status{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft)}
 #status i{width:9px;height:9px;border-radius:50%;background:var(--soft)}
-[data-mode=live] #status i{background:var(--mint)}[data-mode=sample] #status i{background:var(--amber)}[data-mode=sample] #status{color:var(--amber)}
-h1{margin-top:12px;font-weight:500;font-size:clamp(34px,3.7vw,54px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+[data-mode=live] #status i{background:var(--ink)}[data-mode=sample] #status i{background:var(--hot)}[data-mode=sample] #status{color:var(--hot)}
+h1{margin-top:12px;font-weight:750;font-stretch:114%;font-size:clamp(34px,3.7vw,54px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
 #sub{margin-top:14px;color:var(--soft);max-width:31ch}
-#labels button{position:absolute;left:0;top:0;min-height:0;padding:4px 9px;border-radius:7px;background:#06161be6;box-shadow:0 0 0 1px #ffffff1a;font-weight:500;font-size:13.5px;line-height:1.35;transition:none;will-change:transform}
-#labels small{margin-left:7px;font-weight:400;font-size:13px;color:var(--soft)}#labels .rising small{color:var(--amber)}
-#labels button[aria-pressed=true]{background:var(--mint);color:#04211d}#labels button[aria-pressed=true] small{color:#0d4b41}
-@media(hover:hover){#labels button:not([aria-pressed=true]):hover{background:#12323a}}
-#empty{position:absolute;left:0;top:46%;text-align:center;padding:14px 18px;color:var(--ink);text-shadow:0 0 12px #02090c}
+#labels button{position:absolute;left:0;top:0;min-height:0;padding:4px 9px;border-radius:7px;background:var(--chip);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);font-weight:500;font-size:13.5px;line-height:1.35;transition:none;will-change:transform}
+#labels small{margin-left:7px;font-weight:400;font-size:13px;color:var(--soft)}#labels .rising small{color:var(--hot)}
+#labels button[aria-pressed=true]{background:var(--sel);color:var(--on)}#labels button[aria-pressed=true] small{color:inherit;opacity:.8}
+@media(hover:hover){#labels button:not([aria-pressed=true]):hover{background:var(--deep)}}
+#empty{position:absolute;left:0;top:46%;text-align:center;padding:14px 18px;color:var(--ink);}
 #dock{position:absolute;bottom:22px;display:flex;align-items:center;gap:8px;padding:8px;border-radius:19px}
 #dock label{flex:1;display:flex;align-items:center;gap:12px;padding:0 10px 0 6px}
 #when{flex:none;width:92px;font-size:14px;font-weight:500;text-align:right}
 input[type=range]{flex:1;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;--p:100%}
-input[type=range]::-webkit-slider-runnable-track{height:14px;background:repeating-linear-gradient(90deg,#fff6 0 1px,#0000 1px 8.333%) 0/100% 100%,linear-gradient(90deg,var(--mint) var(--p),#fff4 var(--p)) 0 50%/100% 2px no-repeat}
-input[type=range]::-moz-range-track{height:14px;background:linear-gradient(90deg,var(--mint) var(--p),#fff4 var(--p)) 0 50%/100% 2px no-repeat}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:30px;margin-top:-8px;border-radius:5px;background:var(--ink);box-shadow:0 2px 8px #000a}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 40%,transparent) 0 1px,#0000 1px 8.333%) 0/100% 100%,linear-gradient(90deg,var(--sel) var(--p),color-mix(in srgb,var(--ink) 28%,transparent) var(--p)) 0 50%/100% 2px no-repeat}
+input[type=range]::-moz-range-track{height:14px;background:linear-gradient(90deg,var(--sel) var(--p),color-mix(in srgb,var(--ink) 28%,transparent) var(--p)) 0 50%/100% 2px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:30px;margin-top:-8px;border-radius:5px;background:var(--ink);box-shadow:0 2px 8px var(--sh)}
 input[type=range]::-moz-range-thumb{width:12px;height:30px;border:0;border-radius:5px;background:var(--ink)}
 #panel:empty{visibility:hidden}
 #panel{position:absolute;right:max(28px,calc(50% - 606px));top:104px;bottom:22px;width:330px;display:flex;flex-direction:column;padding:22px 22px 0;border-radius:16px;background:var(--deep);box-shadow:0 0 0 1px var(--line)}
 #panel h2{font-size:24px}
-.big{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--soft);font-size:14px}.big .roll{font-size:60px;font-weight:300;letter-spacing:-.05em;color:var(--ink)}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--soft);font-size:14px}.big .roll{font-size:62px;font-weight:600;font-stretch:108%;letter-spacing:-.05em;color:var(--ink)}
 #panel dl{margin:12px 0 16px;border-top:1px solid var(--line)}#panel dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}#panel dt{color:var(--soft)}#panel dd{font-weight:600}
 .acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1}
 #panel h3{margin:18px 0 4px;font-weight:500;font-size:14px;color:var(--soft)}
 #coins{overflow-y:auto;flex:1;margin:0 -22px;padding:0 14px 28px 22px;mask-image:linear-gradient(#000 calc(100% - 44px),#0000);list-style:none;scrollbar-width:thin;scrollbar-color:var(--line) #0000}
-#coins li{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #143036;font-size:14px}#coins .go{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:45px;color:inherit;text-decoration:none}#coins .ic{flex:none;width:36px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:none;color:var(--soft)}#coins svg,.ic svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#coins span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#coins small{flex:none;color:var(--soft);font-size:13px}
-@media(hover:hover){#coins a:hover,#coins .ic:hover{color:var(--mint)}}
+#coins li{display:flex;align-items:center;min-height:46px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:14px}#coins .go{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:45px;color:inherit;text-decoration:none}#coins .ic{flex:none;width:36px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:none;color:var(--soft)}#coins svg,.ic svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#coins span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#coins small{flex:none;color:var(--soft);font-size:13px}
+@media(hover:hover){#coins a:hover,#coins .ic:hover{color:var(--selt)}}
 .roll{display:inline-flex;overflow:hidden;line-height:1.1;height:1.1em}.roll b{font-weight:inherit;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.9,.25,1)}.roll i{font-style:normal;height:1.1em;flex:none}
 
 #hour,#words,#coin,#read{max-width:1268px;margin:auto;padding:72px 28px 0}
@@ -81,28 +81,28 @@ input[type=range]::-moz-range-thumb{width:12px;height:30px;border:0;border-radiu
 #lanes{margin-top:26px;border-top:1px solid var(--line)}
 .lane{display:grid;grid-template-columns:150px minmax(0,1fr) 54px 96px;align-items:center;gap:18px;width:100%;min-height:58px;padding:0 10px;border-radius:0;background:none;border-bottom:1px solid var(--line);text-align:left;font-size:15px}.lane:active{transform:none}
 .lane canvas{width:100%;height:34px;display:block}.lane>span:first-child{overflow:hidden;text-overflow:ellipsis}
-.lane .roll{justify-self:end;font-size:22px;font-weight:500;letter-spacing:-.03em}.lane em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}.lane em.rising{color:var(--amber)}
-.lane[aria-pressed=true]{background:var(--deep)}.lane[aria-pressed=true]>span:first-child{color:var(--mint)}
+.lane .roll{justify-self:end;font-size:22px;font-weight:500;letter-spacing:-.03em}.lane em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}.lane em.rising{color:var(--hot)}
+.lane[aria-pressed=true]{background:var(--deep)}.lane[aria-pressed=true]>span:first-child{color:var(--selt)}
 #words,#coin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px}#words p,#coin p{margin-top:12px;max-width:40ch}#coin p{color:var(--soft)}
 #found{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 #found li{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:center;gap:4px 18px;min-height:74px;border-bottom:1px solid var(--line)}
 #found b{display:block;font-weight:500;font-size:22px;letter-spacing:-.03em;line-height:1.2;text-transform:capitalize}#found small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#found .n{font-size:22px;font-weight:500;letter-spacing:-.03em;text-align:right}#found .n small{font-weight:400;letter-spacing:0;font-size:13px}#found .up small{color:var(--amber)}
+#found .n{font-size:22px;font-weight:500;letter-spacing:-.03em;text-align:right}#found .n small{font-weight:400;letter-spacing:0;font-size:13px}#found .up small{color:var(--hot)}
 #found .none{display:block;padding:24px 0;color:var(--soft)}
-#add{margin-top:30px;max-width:440px}#add label{font-size:14px;color:var(--soft)}#add div{display:flex;gap:8px;margin-top:6px}#add input{flex:1;height:46px;padding:0 14px;border:1px solid #3b636a;border-radius:10px;background:var(--deep)}
+#add{margin-top:30px;max-width:440px}#add label{font-size:14px;color:var(--soft)}#add div{display:flex;gap:8px;margin-top:6px}#add input{flex:1;height:46px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px;background:var(--deep)}
 #read dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px}#read dt{font-weight:600}#read dd{margin-top:6px;color:var(--soft);font-size:15px}
 footer{max-width:1268px;margin:72px auto 0;padding:24px 28px 40px;color:var(--soft);font-size:14px}footer p{max-width:78ch}
-#toast{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:24px;width:max-content;max-width:calc(100% - 32px);padding:13px 18px;border-radius:12px;background:var(--amber);color:#241301;font-weight:600;font-size:15px}#toast:empty{display:none}
+#toast{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:24px;width:max-content;max-width:calc(100% - 32px);padding:13px 18px;border-radius:12px;background:var(--hot);color:var(--onhot);font-weight:600;font-size:15px}#toast:empty{display:none}
 
 #coin-acts{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
-#ca{flex:1 0 100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 10px 8px 18px;border-radius:14px;background:var(--deep);box-shadow:0 0 0 1px var(--line)}#ca span{flex:none;color:var(--soft);font-size:14px}#ca code{flex:1;font:500 15px/1.4 Sora,system-ui,sans-serif;overflow-wrap:anywhere}
-#alertbox{position:fixed;inset:82px max(14px,calc(50% - 620px)) auto auto;margin:0;width:min(350px,calc(100% - 28px));max-height:calc(100dvh - 100px);overflow:auto;padding:20px;border:0;border-radius:18px;background:#0c2127;color:var(--ink);box-shadow:0 0 0 1px #2b515a,0 30px 70px #000c}
+#ca{flex:1 0 100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 10px 8px 18px;border-radius:14px;background:var(--deep);box-shadow:0 0 0 1px var(--line)}#ca span{flex:none;color:var(--soft);font-size:14px}#ca code{flex:1;font:500 15px/1.4 Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
+#alertbox{position:fixed;inset:82px max(14px,calc(50% - 620px)) auto auto;margin:0;width:min(350px,calc(100% - 28px));max-height:calc(100dvh - 100px);overflow:auto;padding:20px;border:0;border-radius:18px;background:var(--pop);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 30px 70px var(--sh)}
 #alertbox h2,#card h2{font-size:22px}#alertbox p{margin-top:6px;color:var(--soft);font-size:14px}
-fieldset{margin:18px 0 8px;padding:0;border:0}legend{padding:0 0 8px;font-size:14px;font-weight:500}fieldset label{flex:1;display:grid;place-items:center;min-height:42px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}fieldset input{position:absolute;opacity:0;width:1px}fieldset label:has(:checked){background:var(--ink);color:#07181c}fieldset label:has(:focus-visible){outline:3px solid var(--amber)}
-.switch{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}.switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:#2b515a;cursor:pointer;transition:background .15s}.switch input::before{content:"";display:block;width:22px;height:22px;margin:3px;border-radius:50%;background:var(--ink);transition:transform .15s}.switch input:checked{background:var(--mint)}.switch input:checked::before{transform:translateX(18px);background:#04211d}
+fieldset{margin:18px 0 8px;padding:0;border:0}legend{padding:0 0 8px;font-size:14px;font-weight:500}fieldset label{flex:1;display:grid;place-items:center;min-height:42px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}fieldset input{position:absolute;opacity:0;width:1px}fieldset label:has(:checked){background:var(--ink);color:var(--bg)}fieldset label:has(:focus-visible){outline:3px solid var(--hot)}
+.switch{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}.switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);cursor:pointer;transition:background .15s}.switch input::before{content:"";display:block;width:22px;height:22px;margin:3px;border-radius:50%;background:var(--ink);transition:transform .15s}.switch input:checked{background:var(--sel)}.switch input:checked::before{transform:translateX(18px);background:var(--on)}
 #a-msg:empty,#card-msg:empty{display:none}#a-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px;color:var(--soft)}
-#card{width:min(760px,calc(100% - 28px));padding:20px;border:0;border-radius:20px;background:#0c2127;color:var(--ink);box-shadow:0 0 0 1px #2b515a,0 40px 90px #000d}#card::backdrop{background:#02090ccc}
-.top{display:flex;align-items:center;justify-content:space-between}#card-img{display:block;width:100%;aspect-ratio:16/9;margin:14px 0;border-radius:12px;background:#050d11}#card .btn,#card .acts button{flex:1 0 140px}#card-msg{margin-top:12px;color:var(--soft);font-size:14px}
+#card{width:min(760px,calc(100% - 28px));padding:20px;border:0;border-radius:20px;background:var(--pop);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 40px 90px var(--sh)}#card::backdrop{background:color-mix(in srgb,var(--bg) 78%,#000c)}
+.top{display:flex;align-items:center;justify-content:space-between}#card-img{display:block;width:100%;aspect-ratio:16/9;margin:14px 0;border-radius:12px;background:var(--bg)}#card .btn,#card .acts button{flex:1 0 140px}#card-msg{margin-top:12px;color:var(--soft);font-size:14px}
 #leave:hover,#leave:focus-visible{opacity:1!important}#leave{opacity:.55;position:fixed;z-index:30;top:18px;right:18px}
 .show body{overflow:hidden}.show #bar,.show #hour,.show #words,.show #coin,.show #read,.show footer,.show #panel,.show #dock,.show #sample{display:none}
 .show #stage{height:100dvh;max-height:none;padding:0}.show #gl{height:100%}.show #intro{top:7vh;left:5vw;width:min(560px,42vw)}.show h1{font-size:clamp(34px,5vw,84px)}.show #sub{font-size:clamp(16px,1.5vw,24px)}.show #labels button{font-size:clamp(14px,1.2vw,20px)}.show #labels small{font-size:inherit}
@@ -128,13 +128,14 @@ fieldset{margin:18px 0 8px;padding:0;border:0}legend{padding:0 0 8px;font-size:1
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--deep);backdrop-filter:none!important}}
 @media(max-width:350px){.seg button{font-size:13px;padding:0 3px}.tools button{padding:0 8px;font-size:13px}#bar .logo svg{display:none}}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="lenses"></defs></svg>
 
 <header id="bar" class="glass">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><circle cx="16" cy="16" r="7"/><path d="M16 16 26 7"/><circle class="dot" cx="20.5" cy="21" r="2.6"/></svg>Narrative Radar</a>
+  <a class="logo" href="#top"><svg id="mark" viewBox="0 0 64 64" aria-hidden="true"><mask id="am"><rect width="64" height="64" fill="#fff"/><path d="M64 29.500 47.500 34 43 42.500 37.500 36.500 30 45 38 50.500 42.500 46 47.500 52 64 51z" fill="#000"/><circle cx="31.500" cy="28" r="4.500" fill="#000"/></mask><g mask="url(#am)"><path d="M2 25 14 33.500C18 22 27 17 36 17c12 0 20 9 20 21S47 60 35 60c-10 0-18-5-21-14L2 54l4.500-14.500z"/></g><path d="M33 19C32 6 44 1 53 10" fill="none" stroke="currentColor" stroke-width="4.500"/><circle cx="54" cy="13" r="6"/></svg>Narrative Radar</a>
   <div class="seg" role="group" aria-label="Show themes">
     <button data-v="now" aria-pressed="true">All</button><button data-v="rising" aria-pressed="false">Rising</button><button data-v="fading" aria-pressed="false">Fading</button><button data-v="watch" aria-pressed="false">Watching</button>
   </div>
@@ -188,8 +189,8 @@ fieldset{margin:18px 0 8px;padding:0;border:0}legend{padding:0 0 8px;font-size:1
     <dl>
       <div><dt>Seabed</dt><dd>Rises under a theme with every launch in the last 10 minutes. Busier themes also move toward the middle.</dd></div>
       <div><dt>Glass</dt><dd>Grows with the theme’s launches over the whole hour.</dd></div>
-      <div><dt>Light trails</dt><dd>One launch each. Amber found a theme, mint is the theme you picked, grey matched nothing.</dd></div>
-      <div><dt>Outer ring</dt><dd>One bar per minute, with the current minute at the front. Mint is your theme’s share.</dd></div>
+      <div><dt>Light trails</dt><dd>One launch each. Thick trails found a theme, and the theme you picked has its own colour. Thin ones matched nothing.</dd></div>
+      <div><dt>Outer ring</dt><dd>One bar per minute, with the current minute at the front. The coloured base is your theme’s share.</dd></div>
     </dl>
   </section>
 </main>
@@ -219,7 +220,6 @@ const T = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.m
 // rim bars = launches per minute, light trails = single launches.
 
 const R = 3, MAXP = 10, MAXR = 12, MAXT = 64;
-const MINT = new T.Color('#5ee6c9'), AMBER = new T.Color('#ffb35c'), DIM = new T.Color('#4f8791');
 
 const HEIGHT = /* glsl */`
 uniform vec4 uPeak[${MAXP}]; // x, z, height, selected
@@ -234,25 +234,26 @@ float seabed(vec2 p){
   for(int i=0;i<${MAXP};i++)h+=bump(p,uPeak[i]);
   return h;}`;
 
-function createScene(canvas, { onPick } = {}) {
+function createScene(canvas, { onPick, look } = {}) {
+  let P = look; const SEL = new T.Color(P.sel), OTHER = new T.Color(P.other), DIM = new T.Color(P.dim);
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMapping = T.NeutralToneMapping; // keeps brand colours true
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .1, 60);
-  scene.background = backdrop();
-  scene.environment = studio(renderer);
+  scene.background = backdrop(P);
+  scene.environment = studio(renderer, P);
 
   // Seabed
   const uni = {
     uPeak: { value: Array.from({ length: MAXP }, () => new T.Vector4(0, 0, 0, 0)) },
     uRip: { value: Array.from({ length: MAXR }, () => new T.Vector4(0, 0, 9, 0)) },
-    uSweep: { value: 0 }, uSweepOn: { value: 1 }
+    uSweep: { value: 0 }, uSweepOn: { value: 1 }, uLight: { value: new T.Vector4(...P.light) },
+    ...Object.fromEntries(['deep', 'shallow', 'crest', 'crestSel', 'line', 'sweep', 'ripple', 'shine'].map(k => ['c_' + k, { value: new T.Color(P[k]) }]))
   };
   const bed = new T.Mesh(new T.RingGeometry(.001, R, 200, 110).rotateX(-Math.PI / 2), new T.ShaderMaterial({
     uniforms: uni,
     vertexShader: HEIGHT + `varying vec3 vP;void main(){vec3 p=position;p.y=seabed(p.xz);vP=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
     fragmentShader: HEIGHT + `
-      uniform vec4 uRip[${MAXR}];uniform float uSweep,uSweepOn;varying vec3 vP;
+      uniform vec4 uRip[${MAXR}];uniform float uSweep,uSweepOn;uniform vec4 uLight;uniform vec3 c_deep,c_shallow,c_crest,c_crestSel,c_line,c_sweep,c_ripple,c_shine;varying vec3 vP;
       float line(float v,float w){float f=fwidth(v);return 1.-smoothstep(f*w*.4,f*(w+.7),abs(fract(v-.5)-.5));}
       void main(){
         vec2 p=vP.xz;float h=vP.y,e=.02,r=length(p)/${R}.;
@@ -260,23 +261,22 @@ function createScene(canvas, { onPick } = {}) {
         float heat=0.,sel=0.;
         for(int i=0;i<${MAXP};i++){float b=bump(p,uPeak[i]);heat+=b;sel+=b*uPeak[i].w;}
         float up=smoothstep(-.45,.75,h);
-        vec3 c=mix(vec3(.004,.022,.03),vec3(.012,.12,.135),up);
-        vec3 crest=mix(vec3(.95,.36,.07),vec3(.09,.72,.56),clamp(sel/max(heat,.001),0.,1.));
-        c=mix(c,crest*.5,smoothstep(.12,.95,heat)*.85);
+        vec3 c=mix(c_deep,c_shallow,up);
+        vec3 crest=mix(c_crest,c_crestSel,clamp(sel/max(heat,.001),0.,1.));
+        c=mix(c,crest,smoothstep(.1,.8,heat)*.95);
         vec3 l=normalize(vec3(-.55,.75,-.35)),v=normalize(cameraPosition-vP);
-        c*=.28+1.35*max(dot(n,l),0.);
-        c+=pow(max(dot(n,normalize(l+v)),0.),90.)*vec3(.16,.4,.38)*.16*(1.-smoothstep(.7,.85,r));
-        c+=pow(clamp(1.-dot(n,v),0.,1.),4.)*vec3(.03,.16,.17);
+        c*=uLight.x+uLight.y*max(dot(n,l),0.);
+        c+=pow(max(dot(n,normalize(l+v)),0.),60.)*c_shine*uLight.z*(1.-smoothstep(.7,.85,r));
         float slope=smoothstep(.03,.16,1.-n.y);
         float minor=line(h/.07,.7)*slope,major=line(h/.35,1.3)*slope;
-        vec3 ink=mix(vec3(.12,.58,.53),crest*1.5+.08,smoothstep(.1,.6,heat));
-        c+=ink*(minor*.42+major*.5);
-        c+=vec3(.07,.34,.32)*line(r*5.,1.)*.4*(1.-smoothstep(.0,.3,heat));
+        c=mix(c,c_line,clamp(minor*.5+major*.45,0.,.92));
+        c=mix(c,c_line,line(r*5.,1.)*.22*(1.-smoothstep(.0,.3,heat)));
         float a=atan(p.y,p.x),d=mod(uSweep-a,6.28318);
-        float tail=exp(-d*2.1)*uSweepOn;
-        c+=vec3(.05,.42,.36)*tail*(.13+minor*1.9)*smoothstep(0.,.05,d)+vec3(.3,.95,.8)*exp(-pow((d-.03)*60.,2.))*.22*uSweepOn;
-        for(int i=0;i<${MAXR};i++){vec4 k=uRip[i];if(k.z<1.){float q=(distance(p,k.xy)-k.z*.95)*27.;c+=exp(-q*q)*(1.-k.z)*(1.-k.z)*k.w*.75*vec3(1.,.62,.3);}}
-        c*=mix(1.,.35,smoothstep(.93,1.,r));
+        float tail=exp(-d*2.1)*uSweepOn*smoothstep(0.,.05,d);
+        c=mix(c,c_sweep,clamp(tail*(.2+minor*.45),0.,1.));
+        c=mix(c,c_sweep,exp(-pow((d-.03)*60.,2.))*.5*uSweepOn);
+        for(int i=0;i<${MAXR};i++){vec4 k=uRip[i];if(k.z<1.){float q=(distance(p,k.xy)-k.z*.95)*27.;c=mix(c,c_ripple,exp(-q*q)*(1.-k.z)*(1.-k.z)*k.w*.85);}}
+        c*=mix(1.,uLight.w,smoothstep(.93,1.,r));
         gl_FragColor=vec4(clamp(c,0.,8.),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -286,17 +286,17 @@ function createScene(canvas, { onPick } = {}) {
 
   // Machined housing
   const prof = [[2.98, -.5], [2.98, .03], [3.02, .09], [3.1, .11], [3.62, .11], [3.7, .08], [3.74, .01], [3.74, -.16], [3.7, -.22], [3.62, -.25], [3.62, -.33], [3.56, -.42], [3.3, -.5]];
-  const metal = new T.MeshPhysicalMaterial({ color: '#2b5a63', metalness: .35, roughness: .42, clearcoat: .7, clearcoatRoughness: .25 });
+  const metal = new T.MeshPhysicalMaterial({ color: P.metal, metalness: P.metalness, roughness: .38, clearcoat: .6, clearcoatRoughness: .25 });
   scene.add(new T.Mesh(new T.LatheGeometry(prof.map(p => new T.Vector2(...p)).reverse(), 180), metal));
-  const lip = new T.Mesh(new T.TorusGeometry(3.04, .016, 10, 200).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: '#3cae9b' }));
+  const lip = new T.Mesh(new T.TorusGeometry(3.04, .016, 10, 200).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: P.lip }));
   lip.position.y = .1; scene.add(lip);
-  const key = new T.DirectionalLight('#dffcff', 2.2); key.position.set(-4, 7, -3); scene.add(key);
-  const fill = new T.DirectionalLight('#8fd8d2', 1.3); fill.position.set(2, 2.5, 8); scene.add(fill);
+  const key = new T.DirectionalLight('#fff6ea', 2.2); key.position.set(-4, 7, -3); scene.add(key);
+  const fill = new T.DirectionalLight('#ffffff', 1.1); fill.position.set(2, 2.5, 8); scene.add(fill);
 
   // Rim bars: one per minute, now at the front, time running clockwise
   const barGeo = new T.BoxGeometry(.13, 1, .24).translate(0, .5, 0);
   const allBars = new T.InstancedMesh(barGeo, new T.MeshStandardMaterial({ roughness: .55, envMapIntensity: .35 }), 60);
-  const selBars = new T.InstancedMesh(barGeo, new T.MeshStandardMaterial({ roughness: .5, envMapIntensity: .3, emissive: '#1f9f86', emissiveIntensity: .8 }), 60);
+  const selBars = new T.InstancedMesh(barGeo, new T.MeshStandardMaterial({ roughness: .5, envMapIntensity: .3 }), 60);
   allBars.frustumCulled = selBars.frustumCulled = false;
   scene.add(allBars, selBars);
   const bars = Array.from({ length: 60 }, () => ({ a: 0, s: 0, ta: 0, ts: 0, on: true }));
@@ -307,14 +307,14 @@ function createScene(canvas, { onPick } = {}) {
   const themes = new Map();
   let cheapGlass = false;
   const glassMat = () => cheapGlass
-    ? new T.MeshPhysicalMaterial({ transparent: true, opacity: .16, roughness: .02, metalness: 0, clearcoat: 1, envMapIntensity: 3, color: '#bfeee6' })
-    : new T.MeshPhysicalMaterial({ transmission: 1, thickness: .7, ior: 1.38, roughness: .03, dispersion: 3, attenuationDistance: 1.6, attenuationColor: new T.Color('#c9fff4'), envMapIntensity: 1.5, clearcoat: 1 });
+    ? new T.MeshPhysicalMaterial({ transparent: true, opacity: .16, roughness: .02, metalness: 0, clearcoat: 1, envMapIntensity: 3, color: P.glass })
+    : new T.MeshPhysicalMaterial({ transmission: 1, thickness: .7, ior: 1.38, roughness: .03, dispersion: 3, attenuationDistance: 1.6, attenuationColor: new T.Color(P.glass), envMapIntensity: 1.5, clearcoat: 1 });
   const haloTex = halo();
   function marker(name) {
     const g = new T.Group();
     const glass = new T.Mesh(ball, glassMat()), core = new T.Mesh(ball, new T.MeshBasicMaterial());
     const stem = new T.Mesh(stemGeo, new T.MeshBasicMaterial());
-    const glow = new T.Sprite(new T.SpriteMaterial({ map: haloTex, blending: T.AdditiveBlending, depthTest: false, transparent: true }));
+    const glow = new T.Sprite(new T.SpriteMaterial({ map: haloTex, depthTest: false, transparent: true }));
     glass.userData.name = name;
     g.add(glass, core, stem, glow); scene.add(g);
     return { g, glass, core, stem, glow, x: 0, z: 0, h: 0, r: 0, c: 0, sel: 0, vr: 0, kick: 0, t: null, screen: { x: 0, y: 0, r: 0 } };
@@ -343,7 +343,7 @@ function createScene(canvas, { onPick } = {}) {
         gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
     fragmentShader: `varying vec3 vN,vC,vW;varying float vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);
       float d=max(dot(n,normalize(vec3(-.5,.8,-.2))),0.),f=pow(max(1.-abs(dot(n,v)),0.),2.),g=clamp(vT,0.,1.);
-      vec3 c=vC*(.18+.7*d+f*.6)*(.25+g)+vC*pow(g,5.)*2.2+vec3(1.)*pow(g,16.)*.9;gl_FragColor=vec4(clamp(c,0.,8.),1.);
+      vec3 c=vC*(.5+.6*d+f*.3)*(.6+.5*g);gl_FragColor=vec4(clamp(c,0.,8.),1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`
@@ -366,7 +366,7 @@ function createScene(canvas, { onPick } = {}) {
     else { const a = Math.random() * 6.283, d = R * (.8 + Math.random() * .12); to = [Math.cos(a) * d, -.12, Math.sin(a) * d]; }
     const a = Math.atan2(to[2], to[0]) + (Math.random() - .5) * 1.5, d = R * 1.12;
     aFrom.setXYZ(i, Math.cos(a) * d, .2, Math.sin(a) * d); aTo.setXYZ(i, ...to);
-    const c = m ? (hot ? MINT : AMBER) : DIM; aCol.setXYZ(i, c.r, c.g, c.b);
+    const c = m ? (hot ? SEL : OTHER) : DIM; aCol.setXYZ(i, c.r, c.g, c.b);
     aBorn.setXY(i, time, m ? .05 : .018);
     for (const b of [aFrom, aTo, aCol, aBorn]) b.needsUpdate = true;
     homing[i] = m || null;
@@ -393,10 +393,10 @@ function createScene(canvas, { onPick } = {}) {
       m.g.position.set(m.x, y, m.z);
       const lit = Math.exp(-((((sweep - Math.atan2(m.z, m.x)) % 6.2832) + 6.2832) % 6.2832) * 2.2);
       m.glass.scale.setScalar(r); m.core.scale.setScalar(Math.max(r * (.17 + m.c * .2) * (1 + m.kick * .3), .0001));
-      C.copy(AMBER).lerp(MINT, m.sel);
-      m.core.material.color.copy(C).multiplyScalar(1.05 + lit * .3 + m.kick * .5);
+      C.copy(OTHER).lerp(SEL, m.sel);
+      m.core.material.color.copy(C).multiplyScalar(1 + (lit * .25 + m.kick * .4) * P.glow);
       m.stem.material.color.copy(C).multiplyScalar(.75); m.stem.position.y = -(r + .3); m.stem.scale.set(1, .3, 1); m.stem.visible = m.r > .02;
-      m.glow.scale.setScalar(r * (3.3 + m.kick)); m.glow.material.color.copy(C); m.glow.material.opacity = .13 + m.sel * .1 + lit * .1 + m.kick * .14;
+      m.glow.scale.setScalar(r * (3.3 + m.kick)); m.glow.material.color.copy(C); m.glow.material.opacity = (.1 + m.sel * .08 + lit * .08 + m.kick * .14) * P.glow;
       if (k < MAXP) uni.uPeak.value[k++].set(m.x, m.z, m.h, m.sel);
     }
     for (; k < MAXP; k++) uni.uPeak.value[k].set(0, 0, 0, 0);
@@ -408,7 +408,7 @@ function createScene(canvas, { onPick } = {}) {
       const lo = b.s * .55, hi = Math.max((b.a - b.s) * .55, .004);
       selBars.setMatrixAt(i, M.compose(V.set(x, .11, z), Q, S.set(1, Math.max(lo, .001), 1)));
       allBars.setMatrixAt(i, M.compose(V.set(x, .11 + lo, z), Q, S.set(1, hi, 1)));
-      allBars.setColorAt(i, C.set(b.now ? '#ffffff' : b.on ? '#6fb0b2' : '#1c3a40')); selBars.setColorAt(i, C.set('#5ee6c9'));
+      allBars.setColorAt(i, C.set(b.now ? P.barNow : b.on ? P.bar : P.barOff)); selBars.setColorAt(i, C.set(P.barSel));
     });
     for (const b of [allBars, selBars]) { b.instanceMatrix.needsUpdate = true; b.instanceColor.needsUpdate = true; }
 
@@ -469,6 +469,12 @@ function createScene(canvas, { onPick } = {}) {
 
   return {
     launch, size,
+    setLook(p) {
+      P = p; SEL.set(p.sel); OTHER.set(p.other); DIM.set(p.dim); uni.uLight.value.set(...p.light);
+      for (const k in uni) if (k.startsWith('c_')) uni[k].value.set(p[k.slice(2)]);
+      metal.color.set(p.metal); metal.metalness = p.metalness; lip.material.color.set(p.lip);
+      scene.background.dispose(); scene.background = backdrop(p); scene.environment.dispose(); scene.environment = studio(renderer, p); setGlass(cheapGlass);
+    },
     setFree(f) { free = f; const p = f.w < 520 ? 1 : .66; big = f.w < 520 ? 1.25 : 1; if (p !== base) { base = p; tp = p; } },
     setFrozen(v) { frozen = v; }, setStill(v) { still = v; },
     turn(d) { ty += d; },
@@ -496,10 +502,10 @@ function createScene(canvas, { onPick } = {}) {
   };
 }
 
-function backdrop() {
+function backdrop(P) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
-  g.fillStyle = '#050d11'; g.fillRect(0, 0, 512, 512);
-  const r = g.createRadialGradient(215, 250, 10, 215, 250, 250); r.addColorStop(0, '#0f343b'); r.addColorStop(.6, '#081b21'); r.addColorStop(1, '#050d11');
+  g.fillStyle = P.bg[2]; g.fillRect(0, 0, 512, 512);
+  const r = g.createRadialGradient(215, 250, 10, 215, 250, 250); P.bg.forEach((c, i) => r.addColorStop(i / 2, c));
   g.fillStyle = r; g.fillRect(0, 0, 512, 512);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
 }
@@ -507,10 +513,10 @@ function halo() {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   r.addColorStop(0, '#fff'); r.addColorStop(.3, '#fff7'); r.addColorStop(1, '#fff0'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c);
 }
-function studio(renderer) {
+function studio(renderer, P) {
   const s = new T.Scene(), box = new T.BoxGeometry(), add = (col, k, p, z) => { const m = new T.Mesh(box, new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k) })); m.position.set(...p); m.scale.set(...z); s.add(m); };
-  s.background = new T.Color('#03090c');
-  add('#e8ffff', 9, [-5, 6, -3], [4, .2, 2.4]); add('#5ee6c9', 5, [6, 3, -4], [.2, 3, 5]); add('#ffb35c', 5, [-6, 1.2, 4], [.2, 1.3, 4]); add('#d8f6ff', 4, [2, 7, 5], [6, .2, .6]);
+  s.background = new T.Color(P.env[0]);
+  add(P.env[1], 9, [-5, 6, -3], [4, .2, 2.4]); add(P.env[2], 5, [6, 3, -4], [.2, 3, 5]); add(P.env[3], 5, [-6, 1.2, 4], [.2, 1.3, 4]); add(P.env[1], 4, [2, 7, 5], [6, .2, .6]);
   const p = new T.PMREMGenerator(renderer), t = p.fromScene(s, .03).texture; p.dispose(); return t;
 }
 
@@ -520,6 +526,20 @@ return { createScene };
 // Fill these in when the coin is live. Until then the page says there is no coin.
 const COIN = { ticker: '', mint: '' };
 const SITE = 'https://demonfuel14-prog.github.io/narrative-radar/';
+
+// ---------- look ----------
+const LOOKS = {
+  chart: { name: 'Sea chart', deep: '#8fb6c2', shallow: '#dbe7e2', crest: '#f0d79a', crestSel: '#e58aa9', line: '#1d4459', sweep: '#ffffff', ripple: '#a8144f', shine: '#ffffff', light: [.62, .5, .12, .82], metal: '#f2efe6', metalness: 0, lip: '#1d4459', bar: '#2f5b70', barOff: '#b9cdd0', barNow: '#14293a', barSel: '#a8144f', other: '#d9822b', sel: '#a8144f', dim: '#6d8c99', glass: '#f4fbfa', glow: .5, bg: ['#e9f0ee', '#dae6e6', '#cfdfe1'], env: ['#b9ced3', '#ffffff', '#dcebef', '#f6e3b8'] }
+
+};
+// Original marks, one flat shape each
+const MARKS = {
+ // deep-sea anglerfish: the lure is the radar blip
+ angler:`<mask id="am"><rect width="64" height="64" fill="#fff"/><path d="M64 29.500 47.500 34 43 42.500 37.500 36.500 30 45 38 50.500 42.500 46 47.500 52 64 51z" fill="#000"/><circle cx="31.500" cy="28" r="4.500" fill="#000"/></mask><g mask="url(#am)"><path d="M2 25 14 33.500C18 22 27 17 36 17c12 0 20 9 20 21S47 60 35 60c-10 0-18-5-21-14L2 54l4.500-14.500z"/></g><path d="M33 19C32 6 44 1 53 10" fill="none" stroke="currentColor" stroke-width="4.500"/><circle cx="54" cy="13" r="6"/>`
+};
+const look = 'chart', logo = 'angler';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+const markURL = (ink, bg) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="${bg ? '-12 -12 88 88' : '0 0 64 64'}" color="${ink}" fill="${ink}">${bg ? `<rect x="-12" y="-12" width="88" height="88" rx="20" fill="${bg}"/>` : ''}${MARKS[logo]}</svg>`);
 
 const $ = s => document.querySelector(s), MIN = 6e4, KEY = 'narrativeradar';
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -574,7 +594,7 @@ function roll(node, value) {
 let scene = null;
 // Loaded separately so the rest of the page works at once, and still works if 3D cannot start
 loadScene().then(m => {
-  scene = m.createScene($('#gl'), { onPick: pick }); scene.setStill(still.matches); scene.setFrozen(at != null && !playing);
+  scene = m.createScene($('#gl'), { onPick: pick, look: LOOKS[look] }); scene.setStill(still.matches); scene.setFrozen(at != null && !playing);
   layout(); render(); document.documentElement.classList.add('ready');
 }).catch(e => { console.error('3D radar could not start', e); $('#empty').hidden = false; $('#empty').textContent = 'This browser could not start the 3D radar. Everything else on the page still works.'; });
 const cap = n => n[0].toUpperCase() + n.slice(1);
@@ -714,9 +734,9 @@ function lanes({ T, list }) {
     b.setAttribute('aria-pressed', s.n === sel); roll(b.children[2], s.a.length); b.children[3].textContent = s.trend[0].toUpperCase() + s.trend.slice(1); b.children[3].className = s.trend;
     const c = b.children[1], w = c.clientWidth, h = 34, k = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = h * k; }
     const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
-    g.fillStyle = '#1d3c43'; g.fillRect(0, h - 1, w, 1); for (let i = 0; i <= 6; i++) g.fillRect(Math.min(w - 1, i / 6 * w), h - 6, 1, 6);
+    g.fillStyle = css('line'); g.fillRect(0, h - 1, w, 1); for (let i = 0; i <= 6; i++) g.fillRect(Math.min(w - 1, i / 6 * w), h - 6, 1, 6);
     // stack marks that share a slot so bursts stand up
-    const slot = 5, rows = {}; g.fillStyle = s.n === sel ? '#5ee6c9' : '#ffb35c';
+    const slot = 5, rows = {}; g.fillStyle = s.n === sel ? css('selt') : css('hot');
     for (const x of s.a) { const i = Math.floor((1 - (T - x.at) / (60 * MIN)) * w / slot), y = rows[i] = (rows[i] || 0) + 1; if (y < 7) g.fillRect(i * slot, h - 2 - y * 5, 3.4, 3.6); }
   }
   for (const b of have.values()) b.remove();
@@ -862,15 +882,16 @@ $('#a-note').onchange = async e => {
 async function shareCard() {
   const { list, inHour, T } = stats(), top = [...list].filter(s => s.last).sort((a, b) => b.last - a.last).slice(0, 4), sample = mode === 'sample';
   await document.fonts.ready; const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const g = c.getContext('2d');
-  g.fillStyle = '#050d11'; g.fillRect(0, 0, 1600, 900); if (scene) g.drawImage(scene.capture(1600, 900, { x: 620, y: 150, w: 950, h: 640 }), 0, 0);
-  const text = (s, x, y, size, col, weight = 400, sp = '0px') => { g.font = `${weight} ${size}px Sora, sans-serif`; g.letterSpacing = sp; g.fillStyle = col; g.fillText(s, x, y); };
-  text('Narrative Radar', 80, 108, 30, '#eaf6f4', 600, '-.5px');
-  let y = 250; const words = $('#lead').textContent.replace(' out in front', ' out\u00a0in\u00a0front').split(' '); let line = ''; g.font = '500 82px Sora, sans-serif'; g.letterSpacing = '-3px';
-  for (const w of [...words, null]) { if (w === null || g.measureText(line + w).width > 640) { text(line.trim(), 76, y, 82, '#eaf6f4', 500, '-3px'); y += 88; line = ''; } if (w) line += w + ' '; }
+  g.fillStyle = css('bg'); g.fillRect(0, 0, 1600, 900); if (scene) g.drawImage(scene.capture(1600, 900, { x: 620, y: 150, w: 950, h: 640 }), 0, 0);
+  const text = (s, x, y, size, col, weight = 400, sp = '0px') => { g.font = `${weight} ${size}px Archivo, sans-serif`; g.letterSpacing = sp; g.fillStyle = col; g.fillText(s, x, y); };
+  const im = new Image(); im.src = markURL(css('ink')); await im.decode().catch(() => {}); if (im.naturalWidth) g.drawImage(im, 76, 62, 68, 68);
+  g.fontStretch = 'expanded'; text('Narrative Radar', 158, 108, 34, css('ink'), 800, '-1.4px');
+  let y = 250; const words = $('#lead').textContent.replace(' out in front', ' out\u00a0in\u00a0front').split(' '); let line = ''; g.font = '750 82px Archivo, sans-serif'; g.letterSpacing = '-3px';
+  for (const w of [...words, null]) { if (w === null || g.measureText(line + w).width > 640) { text(line.trim(), 76, y, 82, css('ink'), 750, '-3px'); y += 88; line = ''; } if (w) line += w + ' '; }
   y += 24; const max = top[0]?.last || 1;
-  for (const s of top) { text(cap(s.n), 80, y, 27, '#eaf6f4', 500); g.fillStyle = '#1d3c43'; g.fillRect(80, y + 16, 380, 5); g.fillStyle = s === top[0] ? '#5ee6c9' : '#ffb35c'; g.fillRect(80, y + 16, 380 * s.last / max, 5); text(String(s.last), 480, y + 21, 27, '#a3c4c1', 500); y += 66; }
+  for (const s of top) { text(cap(s.n), 80, y, 27, css('ink'), 500); g.fillStyle = css('line'); g.fillRect(80, y + 16, 380, 5); g.fillStyle = s === top[0] ? css('selt') : css('hot'); g.fillRect(80, y + 16, 380 * s.last / max, 5); text(String(s.last), 480, y + 21, 27, css('soft'), 500); y += 66; }
   const when = new Date(T).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-  text(sample ? 'Sample data, not real launches' : `Pump.fun launches in the 10 minutes to ${when}`, 80, 836, 24, sample ? '#ffb35c' : '#a3c4c1');
+  text(sample ? 'Sample data, not real launches' : `Pump.fun launches in the 10 minutes to ${when}`, 80, 836, 24, sample ? css('hot') : css('soft'));
   return { c, post: `${sample ? 'Sample data: ' : ''}${$('#lead').textContent} on Narrative Radar.${top.length ? ' Last 10 minutes: ' + top.map(s => `${cap(s.n)} ${s.last}`).join(', ') + '.' : ''}` };
 }
 $('#share').onclick = async () => {
@@ -928,6 +949,7 @@ const ro = new ResizeObserver(() => { layout(); render(); }); ro.observe($('#sta
 addEventListener('scroll', () => $('#bar').classList.toggle('small', scrollY > $('#stage').offsetHeight * .5), { passive: true });
 addEventListener('keydown', e => { if (e.target.closest('input,dialog,[popover]')) return; if (e.key === 'ArrowLeft') scene?.turn(-.25); if (e.key === 'ArrowRight') scene?.turn(.25); });
 setInterval(() => { if (at == null) render(); }, 15000);
+$('#fav').href = markURL(css('bg'), css('ink'));
 db.coins.forEach(match); fromHash(); addEventListener('hashchange', () => fromHash() && render()); coin(); render(); layout(); connect(); requestAnimationFrame(frame);
 </script>
 </body>
