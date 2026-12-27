@@ -1,103 +1,934 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Narrative Radar</title>
-<meta name="description" content="See which themes new Solana launches are clustering around.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrative Radar</title>
+<meta name="description" content="A live 3D radar of the themes new Pump.fun launches are clustering around, and the words no theme has caught yet.">
+<meta name="theme-color" content="#050d11">
+<meta property="og:title" content="Narrative Radar">
+<meta property="og:description" content="See what new Pump.fun launches are clustering around, as it happens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://demonfuel14-prog.github.io/narrative-radar/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23081a21' stroke='%235ee6c9' stroke-width='2'/%3E%3Cpath d='M16 16L27 7' stroke='%235ee6c9' stroke-width='2'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23ffb35c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Sora,system-ui,sans-serif;color:#eaf6f4;background:radial-gradient(circle at 35% 40%,#0d252d,#050c10 75%) fixed;min-height:100vh;padding:18px;font-variant-numeric:tabular-nums}
-header,main{max-width:1500px;margin:auto}header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid #fff2}
-.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;margin-right:auto}.logo i{width:30px;height:30px;border-radius:50%;border:2px solid #5ee6c9;background:conic-gradient(from 0deg,#5ee6c988,transparent 90deg)}
-button,input{font:inherit;color:inherit;background:#ffffff0d;border:1px solid #5ee6c94d;border-radius:9px;padding:10px 14px}button{cursor:pointer}button[aria-pressed=true],.solid{background:#5ee6c9;color:#04181a;font-weight:700}:focus-visible{outline:3px solid #ffb35c;outline-offset:2px}
-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:22px;margin-top:18px}h1{font-weight:300;font-size:34px;margin:0}h2{margin:0}small,.dim{color:#9fc4bf}
-.pane{background:linear-gradient(160deg,#ffffff1a,#ffffff08);backdrop-filter:blur(20px);border:1px solid #5ee6c94d;border-radius:14px;padding:22px;box-shadow:inset 0 1px #fff3,0 30px 50px #0007}
-#scope{position:relative;margin-top:8px;aspect-ratio:3/2}canvas{width:100%;height:100%;display:block}
-.tag{position:absolute;transform:translate(14px,-50%);background:#06151bcc;text-align:left;padding:6px 10px;font-weight:700;white-space:nowrap}.tag small{display:block;font-weight:500;font-size:12px}.tag[aria-pressed=true] small{color:#04181a}
-#chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}form{display:flex;gap:8px}input{flex:1;min-width:0}
-#bars{display:flex;align-items:flex-end;gap:5px;height:110px;margin:18px 0}#bars div{flex:1;min-height:2px;background:linear-gradient(#5ee6c9,#14574f);border-radius:3px 3px 0 0}
-dl{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:1px solid #fff2;padding-top:14px}dd{margin:0;font-weight:700}
-#coins a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #fff1;color:inherit;text-decoration:none;overflow-wrap:anywhere}#coins a:hover{color:#ffb35c}
-#toast{position:fixed;right:18px;bottom:18px;background:#ffb35c;color:#1d0e02;padding:14px 18px;border-radius:9px;font-weight:700}#toast:empty{display:none}
-@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:27px}#scope{aspect-ratio:1}.tag{transform:translate(-50%,8px);font-size:12px;padding:4px 7px}.tag small{display:none}header button{flex:1;padding:8px 6px;font-size:13px}}
-header{position:sticky;top:10px;z-index:5;padding:10px 14px;border:1px solid #ffffff2e;border-radius:18px;background:#0a1c2299;backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px #fff4,0 14px 34px #0008;transition:padding .25s}header.small{padding:4px 10px}header.small button{padding:6px 11px}
-.pane,header{--mx:50%;--my:0%;position:relative}header{position:sticky}
-.pane::before,header::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px at var(--mx) var(--my),#bffff02e,transparent 70%)}
-h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.03em;background:linear-gradient(100deg,#fff 40%,#5ee6c9);-webkit-background-clip:text;background-clip:text;color:transparent}
-#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}#stats div{padding:12px 16px}#stats b{display:block;font-size:24px;overflow-wrap:anywhere}
-#scope{aspect-ratio:4/3;cursor:grab;touch-action:pan-y}.tag{backdrop-filter:blur(12px) saturate(1.6);border-color:#ffffff38;box-shadow:inset 0 1px #fff3,0 10px 22px #0008;left:-999px}
-#ticker{display:flex;gap:8px;overflow:hidden;height:36px;margin-top:6px}#ticker span{white-space:nowrap;padding:7px 12px;border-radius:9px;background:#ffb35c1f;border:1px solid #ffb35c55;font-size:13px;animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:850px){#scope{aspect-ratio:1}#stats b{font-size:17px}header{top:6px}}@media(prefers-reduced-motion:reduce){#ticker span{animation:none}header{transition:none}}
-</style><script defer src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script></head><body>
-<header><span class="logo"><i aria-hidden="true"></i>Narrative Radar</span><button data-v="now" aria-pressed="true">Now</button><button data-v="rising" aria-pressed="false">Rising</button><button data-v="fading" aria-pressed="false">Fading</button><button data-v="watch" aria-pressed="false">Watching</button><button id="pause">Pause</button></header>
-<main><section><h1>Signals surfacing now</h1><p id="status" role="status">Connecting…</p><div id="stats"></div><div id="scope"><canvas aria-hidden="true"></canvas><div id="tags"></div></div><div id="ticker" aria-label="Latest launches"></div><div id="chips"></div>
-<form id="add"><input id="word" aria-label="New theme word" placeholder="Track your own word, e.g. pizza" maxlength="20"><button>Add theme</button></form></section>
-<aside class="pane" id="panel" aria-live="polite"></aside></main><div id="toast" role="alert"></div>
-<script>
-const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},KEY='narrativeradar',MIN=6e4;
-const BASE={'AI agents':'ai|agent|agents|gpt|llm|claude|neural|bot','Robots':'robot|robots|robotics|mech|android|droid','Quantum':'quantum|qubit|zcash|privacy|zk','Animals':'dog|cat|frog|pepe|inu|doge|bear|bull|ape|fish|bird','Politics':'trump|maga|elon|biden|president|election|vote','Games':'game|gaming|play|pixel|quest|arcade'};
-let db={coins:[],watch:[],custom:[]};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.coins))db={...db,...x}}catch{}
-db.coins=db.coins.filter(c=>Date.now()-c.at<60*MIN);
-let view='now',sel='AI agents',paused=false,ws,pings=[],since=Date.now(),wait=0,due,alerted={};
-const themes=()=>[...Object.keys(BASE),...db.custom];
-const rx=n=>new RegExp('\\b('+(BASE[n]||n.replace(/[^a-z0-9 ]/gi,''))+')\\b','i');
-const tag=c=>c.themes=themes().filter(n=>rx(n).test(c.text));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
-const toast=m=>{$('#toast').textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>$('#toast').textContent='',5000)};
-function stat(n){const now=Date.now(),a=db.coins.filter(c=>c.themes.includes(n)),last=a.filter(c=>now-c.at<10*MIN).length,prev=a.filter(c=>now-c.at>=10*MIN&&now-c.at<20*MIN).length;
-const trend=now-since<20*MIN?'warming up':last>prev?'rising':last<prev?'fading':'steady';return{n,a,last,prev,trend}}
-function shown(){return themes().map(stat).filter(s=>view==='now'||(view==='watch'?db.watch.includes(s.n):s.trend===view))}
-const pos=(i,s,max)=>{const a=i/themes().length*Math.PI*2-2.4,d=.82-.45*Math.min(1,s.last/(max||1));return[Math.cos(a)*d,Math.sin(a)*d]};
-function render(){const list=shown(),all=themes().map(stat),max=Math.max(1,...all.map(s=>s.last));
-if(list.length&&!list.some(s=>s.n===sel))sel=list[0].n;
-const focus=document.activeElement?.dataset?.t,where=document.activeElement?.parentElement?.id;
-$('#tags').replaceChildren(...list.map(s=>{const[x,y]=pos(themes().indexOf(s.n),s,max),b=el('button',s.n,'tag');b.append(el('small',`${s.a.length} launch${s.a.length===1?'':'es'} · ${s.trend}`));b.style.left=x*100+'%';b.style.top=y*100+'%';b.dataset.t=s.n;b.setAttribute('aria-pressed',s.n===sel);b.onclick=()=>{sel=s.n;render()};return b}));
-$('#chips').replaceChildren(...list.map(s=>{const b=el('button',`${s.n} ${s.a.length}`);b.dataset.t=s.n;b.setAttribute('aria-pressed',s.n===sel);b.onclick=()=>{sel=s.n;render()};return b}),el('small',`${db.coins.filter(c=>!c.themes.length).length} launches matched no theme`));
-if(focus)$(`#${where} [data-t="${CSS.escape(focus)}"]`)?.focus();
-panel(list);const top=all.slice().sort((a,b)=>b.last-a.last)[0];
-$('#stats').replaceChildren(...[['Launches heard',db.coins.length],['Themes active',all.filter(s=>s.last).length],['Busiest now',top&&top.last?top.n:'Waiting']].map(([k,v])=>{const d=el('div',null,'pane'),b=el('b',v);d.append(b,el('small',k));return d}));
-$('#ticker').replaceChildren(...db.coins.slice(-6).reverse().map(c=>el('span',c.name)));
-if(sel!==render.last){render.last=sel;if(!still.matches)window.Motion?.animate('#panel',{opacity:[.3,1],x:[24,0]},{type:'spring',duration:.5,bounce:.25})}}
-function panel(list){const P=$('#panel');if(!list.length){P.replaceChildren(el('h2','Nothing here yet'),el('p',view==='watch'?'You are not watching a theme. Open one and choose Watch theme.':'Rising and fading need about 20 minutes of launches.','dim'));return}
-const s=stat(sel),now=Date.now(),bins=Array(12).fill(0);for(const c of s.a){const i=11-Math.floor((now-c.at)/(5*MIN));if(i>=0)bins[i]++}
-const bars=el('div');bars.id='bars';bars.setAttribute('role','img');bars.setAttribute('aria-label','Launches in 5 minute steps over the last hour: '+bins.join(', '));for(const n of bins){const d=el('div');d.style.height=n/Math.max(1,...bins)*100+'%';bars.append(d)}
-const dl=el('dl'),row=(k,v)=>dl.append(el('dt',k),el('dd',v)),by={};for(const c of s.a)by[c.dev]=(by[c.dev]||0)+1;
-row('Launches',s.a.length);row('Last 10 minutes',s.last);row('Migrated',s.a.filter(c=>c.migrated).length);row('From repeat creators',s.a.filter(c=>c.dev&&by[c.dev]>1).length);
-const on=db.watch.includes(sel),w=el('button',on?'Stop watching':'Watch theme','solid');w.id='watch';w.onclick=()=>{db.watch=on?db.watch.filter(x=>x!==sel):[...db.watch,sel];save();render();$('#watch')?.focus()};
-const coins=el('div');coins.id='coins';for(const c of s.a.slice(-25).reverse()){const a=el('a');a.href='https://demonfuel14-prog.github.io/launch-lens/#/coin/'+c.mint;a.target='_blank';a.rel='noopener';a.append(el('span',c.name),el('small',Math.floor((now-c.at)/MIN)+' min · check ↗'));coins.append(a)}
-if(!s.a.length)coins.append(el('p','No launches matched this theme yet.','dim'));
-const extra=db.custom.includes(sel)?el('button','Remove theme'):'';if(extra)extra.onclick=()=>{db.custom=db.custom.filter(x=>x!==sel);db.watch=db.watch.filter(x=>x!==sel);db.coins.forEach(tag);sel='AI agents';save();render()};
-P.replaceChildren(el('h2',sel),el('small','Launches in the last hour this page has seen'),bars,dl,w,' ',extra,el('h3','Newest'),coins)}
-const later=()=>due||=setTimeout(()=>{due=0;if($('#panel').matches(':hover'))return later();render();save()},1500);
-function add(d){if(db.coins.some(c=>c.mint===d.mint))return;const c={mint:d.mint,name:String(d.symbol||d.name||'Unnamed').slice(0,30),text:`${d.name||''} ${d.symbol||''}`,dev:d.traderPublicKey,at:Date.now()};tag(c);db.coins.push(c);if(db.coins.length>3000)db.coins.shift();ping(c);
-if(typeof d.uri==='string'&&d.uri.startsWith('https://'))fetch(d.uri,{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(j=>{c.text+=' '+String(j.description||'').slice(0,300);const had=c.themes.length;tag(c);if(c.themes.length>had){ping(c);later()}}).catch(()=>{});
-later()}
-function ping(c){for(const n of c.themes){pings.push({i:themes().indexOf(n),t:performance.now(),j:Math.random()-.5});if(db.watch.includes(n)&&stat(n).last>=5&&Date.now()-(alerted[n]||0)>10*MIN){alerted[n]=Date.now();toast(n+': 5 or more launches in 10 minutes')}}pings=pings.slice(-80)}
-function connect(){ws=new WebSocket('wss://pumpportal.fun/api/data');
-ws.onopen=()=>{wait=0;status();['subscribeNewToken','subscribeMigration'].forEach(method=>ws.send(JSON.stringify({method})))};
-ws.onclose=()=>{wait=Math.min((wait||2500)*2,60000);$('#status').textContent=`Feed disconnected. Retrying in ${wait/1000} seconds.`;setTimeout(connect,wait)};
-ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(!d.mint)return;if(d.txType==='create'){if(!paused)add(d)}else{const c=db.coins.find(c=>c.mint===d.mint);if(c){c.migrated=true;later()}}}}
-function status(){$('#status').textContent=paused?'Paused':`Live. Listening for ${Math.floor((Date.now()-since)/MIN)} min.`}
-const cv=$('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
-let yaw=0,pitch=.62,ty=0,tp=.62,W=0,H=0;
-const proj=(x,z,h=0)=>{const c=Math.cos(yaw),n=Math.sin(yaw),X=x*c-z*n,Z=x*n+z*c,cp=Math.cos(pitch),sp=Math.sin(pitch),f=3.2/(3.2+Z*cp+h*sp),R=Math.min(W*.47,H*.62);return[W/2+X*R*f,H*.56+(Z*sp-h*cp)*R*f,f]};
-function path(r,h=0,from=0,to=Math.PI*2){for(let i=0;i<=72;i++){const a=from+(to-from)*i/72,[x,y]=proj(Math.cos(a)*r,Math.sin(a)*r,h);i?g.lineTo(x,y):g.moveTo(x,y)}}
-function orb(x,y,r,c1,c2){const o=g.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);o.addColorStop(0,'#fff');o.addColorStop(.35,c1);o.addColorStop(1,c2);g.fillStyle=o;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffff55';g.lineWidth=1;g.stroke();g.fillStyle='#ffffffcc';g.beginPath();g.ellipse(x-r*.32,y-r*.46,r*.28,r*.14,-.6,0,7);g.fill()}
-function draw(t){W=cv.clientWidth;H=cv.clientHeight;const k=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);yaw+=(ty-yaw)*.12;pitch+=(tp-pitch)*.12;
-for(let d=5;d>=0;d--){g.beginPath();path(1,-d*.018);g.fillStyle=d?(d===5?'#03080b':'#0a2a31'):'#0b232b';g.fill()}
-g.beginPath();path(1);const f=g.createRadialGradient(W/2,H*.56,0,W/2,H*.56,W*.45);f.addColorStop(0,'#1a5058');f.addColorStop(1,'#081a21');g.fillStyle=f;g.fill();
-for(const r of [1,.8,.6,.4,.2]){g.beginPath();path(r);g.strokeStyle=r===1?'#5ee6c9':'#5ee6c933';g.lineWidth=r===1?2:1;g.stroke()}
-for(let i=0;i<72;i++){const a=i/36*Math.PI,r=i%9?.96:.9,p=proj(Math.cos(a)*r,Math.sin(a)*r),q=proj(Math.cos(a),Math.sin(a));g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle='#5ee6c977';g.stroke()}
-const ang=still.matches?-.9:t/1600;for(let i=0;i<24;i++){g.beginPath();g.moveTo(...proj(0,0).slice(0,2));path(1,0,ang-(i+1)*.035,ang-i*.035);g.fillStyle=`rgba(94,230,201,${.32*(1-i/24)**1.6})`;g.fill()}
-const all=themes().map(stat),max=Math.max(1,...all.map(s=>s.last)),list=shown(),placed=[];
-for(const s of list.map(s=>({s,p:pos(themes().indexOf(s.n),s,max)})).sort((a,b)=>proj(...b.p)[2]<proj(...a.p)[2]?1:-1)){const{s:v,p:[x,z]}=s,h=.08+Math.min(.42,Math.log2(1+v.a.length)*.075),base=proj(x,z),top=proj(x,z,h),r=(9+Math.min(20,Math.sqrt(v.a.length)*2.6))*top[2]*Math.min(1,W/600+.3),on=v.n===sel;
-g.fillStyle='#0009';g.beginPath();g.ellipse(base[0],base[1],r,r*.4,0,0,7);g.fill();const bw=on?9:5,col=g.createLinearGradient(0,top[1],0,base[1]);col.addColorStop(0,on?'#5ee6c9':'#ffb35c');col.addColorStop(1,'#ffffff05');g.fillStyle=col;g.fillRect(base[0]-bw/2,top[1],bw,base[1]-top[1]);
-if(on){g.beginPath();g.ellipse(base[0],base[1],r*1.8,r*.72,0,0,7);g.strokeStyle='#5ee6c9';g.stroke()}orb(top[0],top[1],r,on?'#5ee6c9':'#ffb35c',on?'#0d4a40':'#7a330c');
-const tag=$(`#tags [data-t="${CSS.escape(v.n)}"]`);if(tag){const tw=tag.offsetWidth,th=tag.offsetHeight,phone=W<600;let lx=phone?top[0]-tw/2:top[0]+r+8,ly=phone?top[1]+r+4:top[1]-th/2;if(lx+tw>W)lx=phone?W-tw:top[0]-r-8-tw;lx=Math.max(0,lx);for(const q of placed)if(lx<q[0]+q[2]&&lx+tw>q[0]&&ly<q[1]+q[3]&&ly+th>q[1])ly=q[1]+q[3]+3;placed.push([lx,ly,tw,th]);tag.style.cssText=`left:${lx}px;top:${ly}px;transform:none`}}
-for(const p of pings){const v=all[p.i],age=(t-p.t)/1800;if(!v||age>1||still.matches||!list.some(q=>q.n===v.n))continue;const[x,z]=pos(p.i,v,max),a=p.j*12;for(let i=0;i<9;i++){const q=Math.max(0,age-i*.025),e=1-(1-q)**3,c=proj(Math.cos(a)*(1-e)+x*e,Math.sin(a)*(1-e)+z*e,Math.sin(q*Math.PI)*.5);g.fillStyle=`rgba(255,214,160,${(1-i/9)*.9})`;g.beginPath();g.arc(c[0],c[1],4*c[2]*(1-i/11),0,7);g.fill()}}
-requestAnimationFrame(draw)}
-const scope=$('#scope');scope.onpointermove=e=>{if(still.matches||e.target.closest('.tag'))return;const r=scope.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*.7;tp=.62+((e.clientY-r.top)/r.height-.5)*.4};scope.onpointerleave=()=>{ty=0;tp=.62};
-addEventListener('pointermove',e=>{const p=e.target.closest?.('.pane,header');if(!p)return;const r=p.getBoundingClientRect();p.style.setProperty('--mx',e.clientX-r.left+'px');p.style.setProperty('--my',e.clientY-r.top+'px')});
-addEventListener('scroll',()=>$('header').classList.toggle('small',scrollY>40),{passive:true});
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';status()};
-$('#add').onsubmit=e=>{e.preventDefault();const w=$('#word').value.trim().toLowerCase();if(!/^[a-z0-9 ]{2,20}$/.test(w)||themes().some(n=>n.toLowerCase()===w))return toast('Use a new word of 2 to 20 letters or numbers.');db.custom=[...db.custom,w].slice(-4);db.coins.forEach(tag);sel=w;$('#word').value='';save();render()};
-db.coins.forEach(tag);render();connect();requestAnimationFrame(draw);setInterval(()=>{if(ws.readyState===1)status();if(!$('#panel').matches(':hover'))render()},30000);
-</script></body></html>
+:root{color-scheme:dark;--bg:#050d11;--deep:#0a1c22;--line:#1d3c43;--ink:#eaf6f4;--soft:#a3c4c1;--mint:#5ee6c9;--amber:#ffb35c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+h1,h2,p,dl,dd{margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ffffff14;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .12s}
+button:active{transform:scale(.97)}
+@media(hover:hover){button:hover{background:#ffffff24}}
+.btn{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.solid,.btn.solid{background:var(--mint);color:#04211d}
+@media(hover:hover){.solid:hover{background:#8af0da}}
+
+.glass{background:linear-gradient(180deg,#b8f5ea1f,#0a1c2238 45%,#0a1c2259);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff1c,inset 0 0 0 1px #ffffff14,0 18px 44px #0008}
+#bar{position:fixed;z-index:10;top:14px;left:50%;translate:-50% 0;width:min(1240px,calc(100% - 28px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:7px 8px 7px 16px;border-radius:19px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none;justify-self:start;white-space:nowrap}
+.logo svg{width:28px;fill:none;stroke:var(--mint);stroke-width:2}.logo circle:nth-of-type(2){opacity:.4}.logo .dot{fill:var(--amber);stroke:none}
+.seg{display:flex;gap:2px;padding:3px;border-radius:13px;background:#02090c73}
+.seg button{background:none;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#07181c}
+.tools{justify-self:end;display:flex;gap:4px}.tools button{background:none;padding:0 13px}.tools #share{background:var(--mint);color:#04211d}
+
+#stage{position:relative;height:clamp(700px,100svh,1000px);overflow:clip}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s}.ready #gl{opacity:1}#labels{opacity:0;transition:opacity .5s 1.1s}.ready #labels{opacity:1}#gl:active{cursor:grabbing}
+#intro{position:absolute;top:104px;left:max(28px,calc(50% - 606px));width:min(440px,40%);pointer-events:none}#intro button{pointer-events:auto;margin-top:16px}
+#status{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft)}
+#status i{width:9px;height:9px;border-radius:50%;background:var(--soft)}
+[data-mode=live] #status i{background:var(--mint)}[data-mode=sample] #status i{background:var(--amber)}[data-mode=sample] #status{color:var(--amber)}
+h1{margin-top:12px;font-weight:500;font-size:clamp(34px,3.7vw,54px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+#sub{margin-top:14px;color:var(--soft);max-width:31ch}
+#labels button{position:absolute;left:0;top:0;min-height:0;padding:4px 9px;border-radius:7px;background:#06161be6;box-shadow:0 0 0 1px #ffffff1a;font-weight:500;font-size:13.5px;line-height:1.35;transition:none;will-change:transform}
+#labels small{margin-left:7px;font-weight:400;font-size:13px;color:var(--soft)}#labels .rising small{color:var(--amber)}
+#labels button[aria-pressed=true]{background:var(--mint);color:#04211d}#labels button[aria-pressed=true] small{color:#0d4b41}
+@media(hover:hover){#labels button:not([aria-pressed=true]):hover{background:#12323a}}
+#empty{position:absolute;left:0;top:46%;text-align:center;padding:14px 18px;color:var(--ink);text-shadow:0 0 12px #02090c}
+#dock{position:absolute;bottom:22px;display:flex;align-items:center;gap:8px;padding:8px;border-radius:19px}
+#dock label{flex:1;display:flex;align-items:center;gap:12px;padding:0 10px 0 6px}
+#when{flex:none;width:92px;font-size:14px;font-weight:500;text-align:right}
+input[type=range]{flex:1;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;--p:100%}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:repeating-linear-gradient(90deg,#fff6 0 1px,#0000 1px 8.333%) 0/100% 100%,linear-gradient(90deg,var(--mint) var(--p),#fff4 var(--p)) 0 50%/100% 2px no-repeat}
+input[type=range]::-moz-range-track{height:14px;background:linear-gradient(90deg,var(--mint) var(--p),#fff4 var(--p)) 0 50%/100% 2px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:30px;margin-top:-8px;border-radius:5px;background:var(--ink);box-shadow:0 2px 8px #000a}
+input[type=range]::-moz-range-thumb{width:12px;height:30px;border:0;border-radius:5px;background:var(--ink)}
+#panel:empty{visibility:hidden}
+#panel{position:absolute;right:max(28px,calc(50% - 606px));top:104px;bottom:22px;width:330px;display:flex;flex-direction:column;padding:22px 22px 0;border-radius:16px;background:var(--deep);box-shadow:0 0 0 1px var(--line)}
+#panel h2{font-size:24px}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--soft);font-size:14px}.big .roll{font-size:60px;font-weight:300;letter-spacing:-.05em;color:var(--ink)}
+#panel dl{margin:12px 0 16px;border-top:1px solid var(--line)}#panel dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}#panel dt{color:var(--soft)}#panel dd{font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1}
+#panel h3{margin:18px 0 4px;font-weight:500;font-size:14px;color:var(--soft)}
+#coins{overflow-y:auto;flex:1;margin:0 -22px;padding:0 14px 28px 22px;mask-image:linear-gradient(#000 calc(100% - 44px),#0000);list-style:none;scrollbar-width:thin;scrollbar-color:var(--line) #0000}
+#coins li{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #143036;font-size:14px}#coins .go{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:45px;color:inherit;text-decoration:none}#coins .ic{flex:none;width:36px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:none;color:var(--soft)}#coins svg,.ic svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#coins span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#coins small{flex:none;color:var(--soft);font-size:13px}
+@media(hover:hover){#coins a:hover,#coins .ic:hover{color:var(--mint)}}
+.roll{display:inline-flex;overflow:hidden;line-height:1.1;height:1.1em}.roll b{font-weight:inherit;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.9,.25,1)}.roll i{font-style:normal;height:1.1em;flex:none}
+
+#hour,#words,#coin,#read{max-width:1268px;margin:auto;padding:72px 28px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.head p,#words p{color:var(--soft)}
+#lanes{margin-top:26px;border-top:1px solid var(--line)}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr) 54px 96px;align-items:center;gap:18px;width:100%;min-height:58px;padding:0 10px;border-radius:0;background:none;border-bottom:1px solid var(--line);text-align:left;font-size:15px}.lane:active{transform:none}
+.lane canvas{width:100%;height:34px;display:block}.lane>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.lane .roll{justify-self:end;font-size:22px;font-weight:500;letter-spacing:-.03em}.lane em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}.lane em.rising{color:var(--amber)}
+.lane[aria-pressed=true]{background:var(--deep)}.lane[aria-pressed=true]>span:first-child{color:var(--mint)}
+#words,#coin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px}#words p,#coin p{margin-top:12px;max-width:40ch}#coin p{color:var(--soft)}
+#found{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#found li{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:center;gap:4px 18px;min-height:74px;border-bottom:1px solid var(--line)}
+#found b{display:block;font-weight:500;font-size:22px;letter-spacing:-.03em;line-height:1.2;text-transform:capitalize}#found small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#found .n{font-size:22px;font-weight:500;letter-spacing:-.03em;text-align:right}#found .n small{font-weight:400;letter-spacing:0;font-size:13px}#found .up small{color:var(--amber)}
+#found .none{display:block;padding:24px 0;color:var(--soft)}
+#add{margin-top:30px;max-width:440px}#add label{font-size:14px;color:var(--soft)}#add div{display:flex;gap:8px;margin-top:6px}#add input{flex:1;height:46px;padding:0 14px;border:1px solid #3b636a;border-radius:10px;background:var(--deep)}
+#read dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px}#read dt{font-weight:600}#read dd{margin-top:6px;color:var(--soft);font-size:15px}
+footer{max-width:1268px;margin:72px auto 0;padding:24px 28px 40px;color:var(--soft);font-size:14px}footer p{max-width:78ch}
+#toast{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:24px;width:max-content;max-width:calc(100% - 32px);padding:13px 18px;border-radius:12px;background:var(--amber);color:#241301;font-weight:600;font-size:15px}#toast:empty{display:none}
+
+#coin-acts{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+#ca{flex:1 0 100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 10px 8px 18px;border-radius:14px;background:var(--deep);box-shadow:0 0 0 1px var(--line)}#ca span{flex:none;color:var(--soft);font-size:14px}#ca code{flex:1;font:500 15px/1.4 Sora,system-ui,sans-serif;overflow-wrap:anywhere}
+#alertbox{position:fixed;inset:82px max(14px,calc(50% - 620px)) auto auto;margin:0;width:min(350px,calc(100% - 28px));max-height:calc(100dvh - 100px);overflow:auto;padding:20px;border:0;border-radius:18px;background:#0c2127;color:var(--ink);box-shadow:0 0 0 1px #2b515a,0 30px 70px #000c}
+#alertbox h2,#card h2{font-size:22px}#alertbox p{margin-top:6px;color:var(--soft);font-size:14px}
+fieldset{margin:18px 0 8px;padding:0;border:0}legend{padding:0 0 8px;font-size:14px;font-weight:500}fieldset label{flex:1;display:grid;place-items:center;min-height:42px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}fieldset input{position:absolute;opacity:0;width:1px}fieldset label:has(:checked){background:var(--ink);color:#07181c}fieldset label:has(:focus-visible){outline:3px solid var(--amber)}
+.switch{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}.switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:#2b515a;cursor:pointer;transition:background .15s}.switch input::before{content:"";display:block;width:22px;height:22px;margin:3px;border-radius:50%;background:var(--ink);transition:transform .15s}.switch input:checked{background:var(--mint)}.switch input:checked::before{transform:translateX(18px);background:#04211d}
+#a-msg:empty,#card-msg:empty{display:none}#a-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px;color:var(--soft)}
+#card{width:min(760px,calc(100% - 28px));padding:20px;border:0;border-radius:20px;background:#0c2127;color:var(--ink);box-shadow:0 0 0 1px #2b515a,0 40px 90px #000d}#card::backdrop{background:#02090ccc}
+.top{display:flex;align-items:center;justify-content:space-between}#card-img{display:block;width:100%;aspect-ratio:16/9;margin:14px 0;border-radius:12px;background:#050d11}#card .btn,#card .acts button{flex:1 0 140px}#card-msg{margin-top:12px;color:var(--soft);font-size:14px}
+#leave:hover,#leave:focus-visible{opacity:1!important}#leave{opacity:.55;position:fixed;z-index:30;top:18px;right:18px}
+.show body{overflow:hidden}.show #bar,.show #hour,.show #words,.show #coin,.show #read,.show footer,.show #panel,.show #dock,.show #sample{display:none}
+.show #stage{height:100dvh;max-height:none;padding:0}.show #gl{height:100%}.show #intro{top:7vh;left:5vw;width:min(560px,42vw)}.show h1{font-size:clamp(34px,5vw,84px)}.show #sub{font-size:clamp(16px,1.5vw,24px)}.show #labels button{font-size:clamp(14px,1.2vw,20px)}.show #labels small{font-size:inherit}
+
+@media(max-width:1020px){
+  #stage{height:auto;padding-top:clamp(690px,92svh,860px)}#gl{height:clamp(690px,92svh,860px)}
+  #intro{width:min(520px,calc(100% - 56px))}
+  #dock{bottom:auto;top:calc(clamp(690px,92svh,860px) - 82px)}
+  #panel{position:static;width:auto;margin:0 28px;height:auto}#coins{max-height:308px}
+  #read dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  #bar{grid-template-columns:1fr auto;padding:6px 8px 8px 14px;gap:4px 8px}.seg{grid-column:1/-1;margin-left:-6px;order:2}.seg button{flex:1;padding:0 6px}
+  #intro{top:138px;left:18px;width:calc(100% - 36px)}h1{font-size:33px}#sub{margin-top:8px;font-size:15px}
+  #dock{flex-wrap:wrap}#dock button{flex:1}#dock label{flex:1 0 100%;order:-1;padding:0 8px}
+  #stage{padding-top:716px}#gl{height:716px}#dock{top:584px}
+  #panel{margin:0 16px}#hour,#words,#coin,#read{padding:56px 18px 0}footer{padding-inline:18px}
+  #words,#coin{grid-template-columns:minmax(0,1fr)}#found li{grid-template-columns:minmax(0,1fr) 80px auto;gap:4px 12px}#bar.small .seg{display:none}#coins{max-height:none;overflow:visible;mask-image:none;padding-bottom:12px}#present{display:none}.tools button{padding:0 11px}.show #intro{top:24px;left:18px;width:calc(100% - 36px)}
+  #bar .logo{font-size:15px;gap:7px}
+  .lane{grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;padding:10px 6px}.lane canvas{grid-row:2;grid-column:1/-1;margin-top:4px}.lane em{width:82px;text-align:right}
+  #labels button{font-size:13px;padding:2px 7px}#labels small{margin-left:5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.glass{background:var(--deep);backdrop-filter:none!important}}
+@media(max-width:350px){.seg button{font-size:13px;padding:0 3px}.tools button{padding:0 8px;font-size:13px}#bar .logo svg{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="lenses"></defs></svg>
+
+<header id="bar" class="glass">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><circle cx="16" cy="16" r="7"/><path d="M16 16 26 7"/><circle class="dot" cx="20.5" cy="21" r="2.6"/></svg>Narrative Radar</a>
+  <div class="seg" role="group" aria-label="Show themes">
+    <button data-v="now" aria-pressed="true">All</button><button data-v="rising" aria-pressed="false">Rising</button><button data-v="fading" aria-pressed="false">Fading</button><button data-v="watch" aria-pressed="false">Watching</button>
+  </div>
+  <div class="tools">
+    <button id="present">Present</button>
+    <button id="alerts" popovertarget="alertbox">Alerts</button>
+    <button id="share">Share</button>
+  </div>
+</header>
+
+<main id="top">
+  <section id="stage" aria-label="Radar">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="intro">
+      <p id="status"><i></i><span></span></p>
+      <h1 id="lead">Listening for new launches</h1>
+      <p id="sub">New Pump.fun tokens appear here within seconds of launching.</p>
+      <button id="sample" hidden>Show sample data</button>
+    </div>
+    <div id="labels" role="group" aria-label="Themes on the radar"></div>
+    <p id="empty" hidden></p>
+    <div id="dock" class="glass">
+      <button id="pause">Pause</button>
+      <button id="replay">Replay hour</button>
+      <label><span id="when">Now</span><input id="time" type="range" min="0" max="60" step="0.25" value="60" aria-label="Time shown"></label>
+    </div>
+    <aside id="panel" aria-label="Selected theme"></aside>
+  </section>
+
+  <section id="hour">
+    <div class="head"><h2>The last hour, theme by theme</h2><p>Each mark is one launch. Pick a row to put it on the radar.</p></div>
+    <div id="lanes"></div>
+  </section>
+
+  <section id="words">
+    <div><h2>Room for a new theme</h2><p id="missed"></p>
+      <form id="add"><label for="word">Track your own word</label><div><input id="word" maxlength="20" placeholder="e.g. pizza" autocomplete="off"><button>Add theme</button></div></form>
+    </div>
+    <div>
+      <ol id="found"></ol>
+    </div>
+  </section>
+
+  <section id="coin">
+    <div><h2 id="coin-h">The radar’s own coin</h2><p id="coin-p"></p></div>
+    <div id="coin-acts"></div>
+  </section>
+
+  <section id="read">
+    <h2>How to read the radar</h2>
+    <dl>
+      <div><dt>Seabed</dt><dd>Rises under a theme with every launch in the last 10 minutes. Busier themes also move toward the middle.</dd></div>
+      <div><dt>Glass</dt><dd>Grows with the theme’s launches over the whole hour.</dd></div>
+      <div><dt>Light trails</dt><dd>One launch each. Amber found a theme, mint is the theme you picked, grey matched nothing.</dd></div>
+      <div><dt>Outer ring</dt><dd>One bar per minute, with the current minute at the front. Mint is your theme’s share.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><p>Reads public Pump.fun launches through PumpPortal. Themes are matched on words in the name and ticker, and in the description when the creator’s host allows it, so some launches are missed or land in the wrong place. This shows what is being launched, not what is worth buying.</p></footer>
+<div id="alertbox" popover aria-label="Alerts">
+  <h2>Alerts</h2>
+  <p>Get told when a theme you watch takes off.</p>
+  <fieldset><legend>Launches in 10 minutes</legend><div class="seg"><label><input type="radio" name="min" value="3">3</label><label><input type="radio" name="min" value="5">5</label><label><input type="radio" name="min" value="10">10</label><label><input type="radio" name="min" value="20">20</label></div></fieldset>
+  <label class="switch"><span>Play a sound</span><input type="checkbox" role="switch" id="a-sound"></label>
+  <label class="switch" id="a-note-row"><span>Notify me in other tabs</span><input type="checkbox" role="switch" id="a-note"></label>
+  <p id="a-msg" role="status"></p>
+  <div id="a-list"></div>
+</div>
+<dialog id="card" aria-label="Share this reading">
+  <div class="top"><h2>Share this reading</h2><button id="card-x">Close</button></div>
+  <img id="card-img" alt="">
+  <div class="acts"><button id="card-native" class="solid" hidden>Share</button><a class="btn" id="card-post" target="_blank" rel="noopener">Post on X</a><button id="card-copy">Copy text</button><a class="btn" id="card-save" download="narrative-radar.png">Save image</a></div>
+  <p id="card-msg" role="status"></p>
+</dialog>
+<button id="leave" class="glass" hidden>Leave presentation</button>
+<div id="toast" role="status"></div>
+<script type="module">
+async function loadScene() {
+const T = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js');
+// The 3D sonar table. Everything drawn here comes from launch data:
+// seabed height = launches in the last 10 minutes, glass size = last hour,
+// rim bars = launches per minute, light trails = single launches.
+
+const R = 3, MAXP = 10, MAXR = 12, MAXT = 64;
+const MINT = new T.Color('#5ee6c9'), AMBER = new T.Color('#ffb35c'), DIM = new T.Color('#4f8791');
+
+const HEIGHT = /* glsl */`
+uniform vec4 uPeak[${MAXP}]; // x, z, height, selected
+float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float bump(vec2 p,vec4 k){vec2 d=p-k.xy;float w=.34+k.z*.24;return k.z*exp(-dot(d,d)/(w*w));}
+float seabed(vec2 p){
+  float r=length(p)/${R}.;
+  float h=-.42*(1.-smoothstep(.72,1.,r));
+  h+=(noise(p*1.35+23.37)*.21+noise(p*2.9+41.73)*.045-.11)*(1.-smoothstep(.8,.98,r));
+  for(int i=0;i<${MAXP};i++)h+=bump(p,uPeak[i]);
+  return h;}`;
+
+function createScene(canvas, { onPick } = {}) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .1, 60);
+  scene.background = backdrop();
+  scene.environment = studio(renderer);
+
+  // Seabed
+  const uni = {
+    uPeak: { value: Array.from({ length: MAXP }, () => new T.Vector4(0, 0, 0, 0)) },
+    uRip: { value: Array.from({ length: MAXR }, () => new T.Vector4(0, 0, 9, 0)) },
+    uSweep: { value: 0 }, uSweepOn: { value: 1 }
+  };
+  const bed = new T.Mesh(new T.RingGeometry(.001, R, 200, 110).rotateX(-Math.PI / 2), new T.ShaderMaterial({
+    uniforms: uni,
+    vertexShader: HEIGHT + `varying vec3 vP;void main(){vec3 p=position;p.y=seabed(p.xz);vP=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: HEIGHT + `
+      uniform vec4 uRip[${MAXR}];uniform float uSweep,uSweepOn;varying vec3 vP;
+      float line(float v,float w){float f=fwidth(v);return 1.-smoothstep(f*w*.4,f*(w+.7),abs(fract(v-.5)-.5));}
+      void main(){
+        vec2 p=vP.xz;float h=vP.y,e=.02,r=length(p)/${R}.;
+        vec3 n=normalize(vec3(seabed(p-vec2(e,0))-seabed(p+vec2(e,0)),2.*e,seabed(p-vec2(0,e))-seabed(p+vec2(0,e))));
+        float heat=0.,sel=0.;
+        for(int i=0;i<${MAXP};i++){float b=bump(p,uPeak[i]);heat+=b;sel+=b*uPeak[i].w;}
+        float up=smoothstep(-.45,.75,h);
+        vec3 c=mix(vec3(.004,.022,.03),vec3(.012,.12,.135),up);
+        vec3 crest=mix(vec3(.95,.36,.07),vec3(.09,.72,.56),clamp(sel/max(heat,.001),0.,1.));
+        c=mix(c,crest*.5,smoothstep(.12,.95,heat)*.85);
+        vec3 l=normalize(vec3(-.55,.75,-.35)),v=normalize(cameraPosition-vP);
+        c*=.28+1.35*max(dot(n,l),0.);
+        c+=pow(max(dot(n,normalize(l+v)),0.),90.)*vec3(.16,.4,.38)*.16*(1.-smoothstep(.7,.85,r));
+        c+=pow(clamp(1.-dot(n,v),0.,1.),4.)*vec3(.03,.16,.17);
+        float slope=smoothstep(.03,.16,1.-n.y);
+        float minor=line(h/.07,.7)*slope,major=line(h/.35,1.3)*slope;
+        vec3 ink=mix(vec3(.12,.58,.53),crest*1.5+.08,smoothstep(.1,.6,heat));
+        c+=ink*(minor*.42+major*.5);
+        c+=vec3(.07,.34,.32)*line(r*5.,1.)*.4*(1.-smoothstep(.0,.3,heat));
+        float a=atan(p.y,p.x),d=mod(uSweep-a,6.28318);
+        float tail=exp(-d*2.1)*uSweepOn;
+        c+=vec3(.05,.42,.36)*tail*(.13+minor*1.9)*smoothstep(0.,.05,d)+vec3(.3,.95,.8)*exp(-pow((d-.03)*60.,2.))*.22*uSweepOn;
+        for(int i=0;i<${MAXR};i++){vec4 k=uRip[i];if(k.z<1.){float q=(distance(p,k.xy)-k.z*.95)*27.;c+=exp(-q*q)*(1.-k.z)*(1.-k.z)*k.w*.75*vec3(1.,.62,.3);}}
+        c*=mix(1.,.35,smoothstep(.93,1.,r));
+        gl_FragColor=vec4(clamp(c,0.,8.),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }));
+  scene.add(bed);
+
+  // Machined housing
+  const prof = [[2.98, -.5], [2.98, .03], [3.02, .09], [3.1, .11], [3.62, .11], [3.7, .08], [3.74, .01], [3.74, -.16], [3.7, -.22], [3.62, -.25], [3.62, -.33], [3.56, -.42], [3.3, -.5]];
+  const metal = new T.MeshPhysicalMaterial({ color: '#2b5a63', metalness: .35, roughness: .42, clearcoat: .7, clearcoatRoughness: .25 });
+  scene.add(new T.Mesh(new T.LatheGeometry(prof.map(p => new T.Vector2(...p)).reverse(), 180), metal));
+  const lip = new T.Mesh(new T.TorusGeometry(3.04, .016, 10, 200).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: '#3cae9b' }));
+  lip.position.y = .1; scene.add(lip);
+  const key = new T.DirectionalLight('#dffcff', 2.2); key.position.set(-4, 7, -3); scene.add(key);
+  const fill = new T.DirectionalLight('#8fd8d2', 1.3); fill.position.set(2, 2.5, 8); scene.add(fill);
+
+  // Rim bars: one per minute, now at the front, time running clockwise
+  const barGeo = new T.BoxGeometry(.13, 1, .24).translate(0, .5, 0);
+  const allBars = new T.InstancedMesh(barGeo, new T.MeshStandardMaterial({ roughness: .55, envMapIntensity: .35 }), 60);
+  const selBars = new T.InstancedMesh(barGeo, new T.MeshStandardMaterial({ roughness: .5, envMapIntensity: .3, emissive: '#1f9f86', emissiveIntensity: .8 }), 60);
+  allBars.frustumCulled = selBars.frustumCulled = false;
+  scene.add(allBars, selBars);
+  const bars = Array.from({ length: 60 }, () => ({ a: 0, s: 0, ta: 0, ts: 0, on: true }));
+  const M = new T.Matrix4(), Q = new T.Quaternion(), V = new T.Vector3(), S = new T.Vector3(), Y = new T.Vector3(0, 1, 0), C = new T.Color();
+
+  // Theme markers
+  const ball = new T.SphereGeometry(1, 56, 36), stemGeo = new T.CylinderGeometry(.009, .009, 1, 8).translate(0, .5, 0);
+  const themes = new Map();
+  let cheapGlass = false;
+  const glassMat = () => cheapGlass
+    ? new T.MeshPhysicalMaterial({ transparent: true, opacity: .16, roughness: .02, metalness: 0, clearcoat: 1, envMapIntensity: 3, color: '#bfeee6' })
+    : new T.MeshPhysicalMaterial({ transmission: 1, thickness: .7, ior: 1.38, roughness: .03, dispersion: 3, attenuationDistance: 1.6, attenuationColor: new T.Color('#c9fff4'), envMapIntensity: 1.5, clearcoat: 1 });
+  const haloTex = halo();
+  function marker(name) {
+    const g = new T.Group();
+    const glass = new T.Mesh(ball, glassMat()), core = new T.Mesh(ball, new T.MeshBasicMaterial());
+    const stem = new T.Mesh(stemGeo, new T.MeshBasicMaterial());
+    const glow = new T.Sprite(new T.SpriteMaterial({ map: haloTex, blending: T.AdditiveBlending, depthTest: false, transparent: true }));
+    glass.userData.name = name;
+    g.add(glass, core, stem, glow); scene.add(g);
+    return { g, glass, core, stem, glow, x: 0, z: 0, h: 0, r: 0, c: 0, sel: 0, vr: 0, kick: 0, t: null, screen: { x: 0, y: 0, r: 0 } };
+  }
+
+  // Launch trails: one tube, instanced, bent in the vertex shader
+  const N = 40, K = 8, pos = [], idx = [];
+  for (let i = 0; i <= N; i++) for (let j = 0; j < K; j++) pos.push(i / N, j / K * Math.PI * 2, 0);
+  for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) { const a = i * K + j, b = i * K + (j + 1) % K; idx.push(a, a + K, b, b, a + K, b + K); }
+  const tg = new T.InstancedBufferGeometry(); tg.instanceCount = MAXT;
+  tg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); tg.setIndex(idx);
+  const inst = (n, s) => { const a = new T.InstancedBufferAttribute(new Float32Array(MAXT * s), s); a.setUsage(T.DynamicDrawUsage); tg.setAttribute(n, a); return a; };
+  const aFrom = inst('aFrom', 3), aTo = inst('aTo', 3), aCol = inst('aCol', 3), aBorn = inst('aBorn', 2); aBorn.array.fill(-99);
+  const homing = []; // the marker each trail is heading for, which can move mid-flight
+  const tu = { uTime: { value: 0 } };
+  const trails = new T.Mesh(tg, new T.ShaderMaterial({
+    uniforms: tu, side: T.DoubleSide,
+    vertexShader: `attribute vec3 aFrom,aTo,aCol;attribute vec2 aBorn;uniform float uTime;varying vec3 vN,vC,vW;varying float vT;
+      vec3 path(float t){vec3 m=(aFrom+aTo)*.5;m.y+=1.5;m.xz*=.92;return mix(mix(aFrom,m,t),mix(m,aTo,t),t);}
+      void main(){float age=(uTime-aBorn.x)/1.5,head=clamp(age,0.,1.),tail=clamp((age-.42)/.95,0.,1.);
+        head=1.-pow(1.-head,2.2);tail=1.-pow(1.-tail,2.2);
+        float t=mix(tail,head,position.x);vec3 c=path(t),q=normalize(path(min(t+.01,1.01))-path(t-.01));
+        vec3 s=normalize(cross(aTo-aFrom,vec3(0.,1.,0.))),u=cross(s,q); // the arc stays in one plane, so this never twists
+        float rad=aBorn.y*pow(position.x,.8)*sqrt(max(1.-pow(position.x,14.),0.))*step(tail,.995)*step(0.,age);
+        vec3 n=s*cos(position.y)+u*sin(position.y);vN=n;vC=aCol;vT=position.x;vW=c+n*rad;
+        gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
+    fragmentShader: `varying vec3 vN,vC,vW;varying float vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);
+      float d=max(dot(n,normalize(vec3(-.5,.8,-.2))),0.),f=pow(max(1.-abs(dot(n,v)),0.),2.),g=clamp(vT,0.,1.);
+      vec3 c=vC*(.18+.7*d+f*.6)*(.25+g)+vC*pow(g,5.)*2.2+vec3(1.)*pow(g,16.)*.9;gl_FragColor=vec4(clamp(c,0.,8.),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`
+  }));
+  trails.frustumCulled = false; scene.add(trails);
+
+  let time = 0, sweep = 2.2, frozen = false, still = false, ti = 0, ri = 0, landings = [];
+  let intro = 0, W = 1, H = 1, yaw = -.75, pitch = 1.3, ty = 0, tp = .66, vy = 0, free = { x: 0, y: 0, w: 1, h: 1 }, ratio = 2;
+  // Phones: steeper view so the table fills a tall screen, and lighter refraction
+  const touch = matchMedia('(pointer: coarse)').matches; if (touch) { ratio = 1.5; renderer.transmissionResolutionScale = .5; }
+  let base = .66, big = 1;
+
+  const groundAt = (x, z) => { let h = -.4; for (const m of themes.values()) { const w = .34 + m.h * .24; h += m.h * Math.exp(-((x - m.x) ** 2 + (z - m.z) ** 2) / (w * w)); } return h; };
+
+  function launch(name, hot) {
+    if (still) return;
+    const m = name && themes.get(name), i = ti = (ti + 1) % MAXT;
+    let to;
+    if (m) to = [m.x, m.g.position.y || 0, m.z];
+    else { const a = Math.random() * 6.283, d = R * (.8 + Math.random() * .12); to = [Math.cos(a) * d, -.12, Math.sin(a) * d]; }
+    const a = Math.atan2(to[2], to[0]) + (Math.random() - .5) * 1.5, d = R * 1.12;
+    aFrom.setXYZ(i, Math.cos(a) * d, .2, Math.sin(a) * d); aTo.setXYZ(i, ...to);
+    const c = m ? (hot ? MINT : AMBER) : DIM; aCol.setXYZ(i, c.r, c.g, c.b);
+    aBorn.setXY(i, time, m ? .05 : .018);
+    for (const b of [aFrom, aTo, aCol, aBorn]) b.needsUpdate = true;
+    homing[i] = m || null;
+    landings.push({ at: time + 1.15, x: to[0], z: to[2], m, k: m ? 1 : .3 });
+  }
+
+  function step(dt) {
+    if (!frozen && !still) { time += dt; sweep += dt * .85; }
+    const ease = still ? 1 : 1 - Math.exp(-dt * 5);
+    tu.uTime.value = time; uni.uSweep.value = sweep % (Math.PI * 2); uni.uSweepOn.value = still ? 0 : 1;
+    landings = landings.filter(l => { if (l.at > time) return true; uni.uRip.value[ri = (ri + 1) % MAXR].set(l.x, l.z, 0, l.k); if (l.m) l.m.kick = 1; return false; });
+    if (!frozen) for (const r of uni.uRip.value) if (r.z < 2) r.z += dt * .7;
+
+    homing.forEach((m, i) => { if (!m) return; if (time - aBorn.getX(i) > 2.4) { homing[i] = null; return; } aTo.setXYZ(i, m.x, m.g.position.y, m.z); aTo.needsUpdate = true; });
+
+    let k = 0;
+    for (const [name, m] of themes) {
+      const t = m.t || { x: m.x, z: m.z, h: 0, r: 0, c: 0, sel: 0 };
+      for (const p of ['x', 'z', 'h', 'c', 'sel']) m[p] += (t[p] - m[p]) * ease;
+      if (still) m.r = t.r; else { m.vr += ((t.r - m.r) * 90 - m.vr * 13) * Math.min(dt, .03); m.r += m.vr * Math.min(dt, .03); }
+      m.kick *= Math.exp(-dt * 3.2);
+      if (!m.t && m.r < .004) { scene.remove(m.g); m.glass.material.dispose(); m.core.material.dispose(); m.stem.material.dispose(); m.glow.material.dispose(); themes.delete(name); continue; }
+      const r = Math.max(m.r, .0001) * big * (1 + m.kick * .07), floor = groundAt(m.x, m.z), y = floor + r + .3;
+      m.g.position.set(m.x, y, m.z);
+      const lit = Math.exp(-((((sweep - Math.atan2(m.z, m.x)) % 6.2832) + 6.2832) % 6.2832) * 2.2);
+      m.glass.scale.setScalar(r); m.core.scale.setScalar(Math.max(r * (.17 + m.c * .2) * (1 + m.kick * .3), .0001));
+      C.copy(AMBER).lerp(MINT, m.sel);
+      m.core.material.color.copy(C).multiplyScalar(1.05 + lit * .3 + m.kick * .5);
+      m.stem.material.color.copy(C).multiplyScalar(.75); m.stem.position.y = -(r + .3); m.stem.scale.set(1, .3, 1); m.stem.visible = m.r > .02;
+      m.glow.scale.setScalar(r * (3.3 + m.kick)); m.glow.material.color.copy(C); m.glow.material.opacity = .13 + m.sel * .1 + lit * .1 + m.kick * .14;
+      if (k < MAXP) uni.uPeak.value[k++].set(m.x, m.z, m.h, m.sel);
+    }
+    for (; k < MAXP; k++) uni.uPeak.value[k].set(0, 0, 0, 0);
+
+    bars.forEach((b, i) => {
+      b.a += (b.ta - b.a) * ease; b.s += (b.ts - b.s) * ease;
+      const a = Math.PI / 2 + (i - 59) / 60 * Math.PI * 2, x = Math.cos(a) * 3.36, z = Math.sin(a) * 3.36;
+      Q.setFromAxisAngle(Y, Math.PI / 2 - a);
+      const lo = b.s * .55, hi = Math.max((b.a - b.s) * .55, .004);
+      selBars.setMatrixAt(i, M.compose(V.set(x, .11, z), Q, S.set(1, Math.max(lo, .001), 1)));
+      allBars.setMatrixAt(i, M.compose(V.set(x, .11 + lo, z), Q, S.set(1, hi, 1)));
+      allBars.setColorAt(i, C.set(b.now ? '#ffffff' : b.on ? '#6fb0b2' : '#1c3a40')); selBars.setColorAt(i, C.set('#5ee6c9'));
+    });
+    for (const b of [allBars, selBars]) { b.instanceMatrix.needsUpdate = true; b.instanceColor.needsUpdate = true; }
+
+    if (!drag) { ty += vy * dt; vy *= Math.exp(-dt * 4); }
+    intro += dt; const cam = still ? 1 : 1 - Math.exp(-dt * Math.min(5, .9 + intro * 1.1));
+    yaw += (ty - yaw) * cam; pitch += (tp - pitch) * cam;
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    const ppu = Math.min(free.w / 7.9, free.h / (7.5 * Math.sin(pitch) + 1.6 * Math.cos(pitch)));
+    const dist = H / (2 * tan * ppu) + 1.2;
+    camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + .25, Math.cos(yaw) * Math.cos(pitch) * dist);
+    camera.lookAt(0, .25, 0);
+    camera.setViewOffset(W, H, W / 2 - (free.x + free.w / 2), H / 2 - (free.y + free.h / 2), W, H);
+    camera.updateMatrixWorld();
+    for (const m of themes.values()) {
+      V.copy(m.g.position).project(camera);
+      m.screen.x = (V.x + 1) / 2 * W; m.screen.y = (1 - V.y) / 2 * H; m.screen.r = m.r * big * ppu; m.screen.depth = V.z;
+    }
+  }
+
+  // Adaptive quality: drop resolution first, real refraction second
+  let slow = 0, seen = 0, level = 0, raised = 0;
+  const setGlass = cheap => { cheapGlass = cheap; for (const m of themes.values()) { m.glass.material.dispose(); m.glass.material = glassMat(); } };
+  // Coming back to the page always starts a fresh measurement
+  const fresh = () => { seen = 0; slow = 0; };
+  document.addEventListener('visibilitychange', fresh); addEventListener('focus', fresh); addEventListener('blur', fresh);
+  function watch(ms) {
+    if (window.NR_FIXED_QUALITY || ms > 250 || !document.hasFocus()) return; // a paused or background page is not a slow device
+    if (++seen < 40) return;
+    slow = slow ? slow * .97 + ms * .03 : ms;
+    if (slow > 32 && seen > 200 && level < 2) { level++; fresh(); if (level === 1) { ratio = 1; size(); } else setGlass(true); }
+    else if (slow < 19 && seen > 500 && level && !raised) { raised = 1; level = 0; fresh(); ratio = touch ? 1.5 : 2; size(); setGlass(false); }
+  }
+  function size() {
+    W = canvas.clientWidth || 1; H = canvas.clientHeight || 1;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, ratio)); renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+  }
+
+  // Drag to turn, tap to pick
+  let drag = null;
+  const ray = new T.Raycaster(), pt = new T.Vector2();
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp }; vy = 0; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, ms = Math.max(e.timeStamp - drag.t, 1);
+    ty -= dx * .006; vy = -dx * .006 / ms * 1000 * .5; if (e.pointerType === 'mouse') tp = Math.min(1.15, Math.max(.4, tp + dy * .004));
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = e.timeStamp;
+  });
+  addEventListener('pointerup', e => {
+    if (!drag) return;
+    const tap = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6; if (e.timeStamp - drag.t > 80 || still) vy = 0; drag = null;
+    if (!tap) return;
+    const b = canvas.getBoundingClientRect(); pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
+    ray.setFromCamera(pt, camera);
+    const hit = ray.intersectObjects([...themes.values()].map(m => m.glass))[0]; if (hit) onPick?.(hit.object.userData.name);
+  });
+  addEventListener('pointercancel', () => { drag = null; vy = 0; });
+
+  return {
+    launch, size,
+    setFree(f) { free = f; const p = f.w < 520 ? 1 : .66; big = f.w < 520 ? 1.25 : 1; if (p !== base) { base = p; tp = p; } },
+    setFrozen(v) { frozen = v; }, setStill(v) { still = v; },
+    turn(d) { ty += d; },
+    // Draws one frame at a fixed size for the share card, then puts the view back
+    capture(w, h, area) {
+      const keep = { W, H, free, yaw, pitch, ty, tp };
+      renderer.setPixelRatio(1); renderer.setSize(w, h, false); W = w; H = h; free = area; yaw = ty = 0; pitch = tp = .66; const b = big; big = 1;
+      camera.aspect = w / h; camera.updateProjectionMatrix(); step(0); renderer.render(scene, camera);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0);
+      big = b; ({ free, yaw, pitch, ty, tp } = keep); size(); step(0); renderer.render(scene, camera); return c;
+    },
+    setThemes(list) {
+      const names = new Set(list.map(t => t.name));
+      for (const [n, m] of themes) if (!names.has(n)) m.t = null;
+      for (const t of list) { let m = themes.get(t.name); if (!m) { m = marker(t.name); m.x = t.x; m.z = t.z; themes.set(t.name, m); } m.t = t; }
+    },
+    setBars(total, sel, cursor) {
+      const max = Math.max(8, ...total);
+      bars.forEach((b, i) => { b.ta = total[i] / max; b.ts = sel[i] / max; b.on = i <= cursor; b.now = i === cursor; });
+    },
+    screen: n => themes.get(n)?.screen,
+    render(dt) { step(dt); renderer.render(scene, camera); },
+    watch,
+    get level() { return level; }, get size2() { return [W, H]; }
+  };
+}
+
+function backdrop() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#050d11'; g.fillRect(0, 0, 512, 512);
+  const r = g.createRadialGradient(215, 250, 10, 215, 250, 250); r.addColorStop(0, '#0f343b'); r.addColorStop(.6, '#081b21'); r.addColorStop(1, '#050d11');
+  g.fillStyle = r; g.fillRect(0, 0, 512, 512);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+function halo() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, '#fff'); r.addColorStop(.3, '#fff7'); r.addColorStop(1, '#fff0'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c);
+}
+function studio(renderer) {
+  const s = new T.Scene(), box = new T.BoxGeometry(), add = (col, k, p, z) => { const m = new T.Mesh(box, new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k) })); m.position.set(...p); m.scale.set(...z); s.add(m); };
+  s.background = new T.Color('#03090c');
+  add('#e8ffff', 9, [-5, 6, -3], [4, .2, 2.4]); add('#5ee6c9', 5, [6, 3, -4], [.2, 3, 5]); add('#ffb35c', 5, [-6, 1.2, 4], [.2, 1.3, 4]); add('#d8f6ff', 4, [2, 7, 5], [6, .2, .6]);
+  const p = new T.PMREMGenerator(renderer), t = p.fromScene(s, .03).texture; p.dispose(); return t;
+}
+
+return { createScene };
+}
+
+// Fill these in when the coin is live. Until then the page says there is no coin.
+const COIN = { ticker: '', mint: '' };
+const SITE = 'https://demonfuel14-prog.github.io/narrative-radar/';
+
+const $ = s => document.querySelector(s), MIN = 6e4, KEY = 'narrativeradar';
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const BASE = {
+  'AI agents': 'ai|agent|agents|gpt|llm|claude|neural|bot',
+  'Robots': 'robot|robots|robotics|mech|android|droid',
+  'Quantum': 'quantum|qubit|zcash|privacy|zk',
+  'Animals': 'dog|cat|frog|pepe|inu|doge|bear|bull|ape|fish|bird',
+  'Politics': 'trump|maga|elon|biden|president|election|vote',
+  'Games': 'game|gaming|play|pixel|quest|arcade'
+};
+const STOP = new Set('the and for you your with this that coin token sol solana pump fun meme official just not are was from our its his her all new one inc dao'.split(' '));
+
+// ---------- state ----------
+let db = { coins: [], watch: [], custom: [], alert: { min: 5, sound: false, note: false } };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && Array.isArray(x.coins)) db = { ...db, ...x, alert: { ...db.alert, ...x.alert } }; } catch {}
+db.coins = db.coins.filter(c => Date.now() - c.at < 60 * MIN);
+const seen = new Set(db.coins.map(c => c.mint));
+let mode = 'connecting', view = 'now', sel = 'AI agents', since = Date.now();
+let showing = false, turnAt = 0, at = null, playing = false, alerted = {};
+const still = matchMedia('(prefers-reduced-motion: reduce)'), canHover = matchMedia('(hover: hover)').matches, touch = matchMedia('(pointer: coarse)').matches;
+const now = () => at ?? Date.now();
+const themes = () => [...Object.keys(BASE), ...db.custom];
+const rules = {};
+const rule = n => rules[n] ??= new RegExp('\\b(' + (BASE[n] || n.replace(/[^a-z0-9 ]/gi, '')) + ')\\b', 'i');
+const match = c => c.themes = themes().filter(n => rule(n).test(c.text));
+const save = () => { if (mode === 'sample') return; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : w.endsWith('h') ? 'es' : 's'}`;
+
+function toast(m) { $('#toast').textContent = m; clearTimeout(toast.h); toast.h = setTimeout(() => $('#toast').textContent = '', 5000); }
+
+function stats(T = now()) {
+  const inHour = db.coins.filter(c => c.at <= T && T - c.at < 60 * MIN);
+  const list = themes().map(n => {
+    const a = inHour.filter(c => c.themes.includes(n)), last = a.filter(c => T - c.at < 10 * MIN).length;
+    const prev = a.filter(c => T - c.at >= 10 * MIN && T - c.at < 20 * MIN).length;
+    return { n, a, last, prev, trend: T - since < 20 * MIN ? 'warming up' : last > prev ? 'rising' : last < prev ? 'fading' : 'steady' };
+  });
+  return { T, inHour, list };
+}
+const visible = list => list.filter(s => view === 'now' || (view === 'watch' ? db.watch.includes(s.n) : s.trend === view));
+
+// ---------- rolling numbers ----------
+function roll(node, value) {
+  const s = String(value); node.classList.add('roll'); node.setAttribute('role', 'img'); node.setAttribute('aria-label', s);
+  while (node.children.length > s.length) node.firstChild.remove();
+  while (node.children.length < s.length) { const b = el('b'); for (let i = 0; i < 10; i++) b.append(el('i', i)); node.prepend(b); }
+  [...s].forEach((d, i) => node.children[i].style.transform = `translateY(${-d * 1.1}em)`);
+}
+
+// ---------- scene ----------
+let scene = null;
+// Loaded separately so the rest of the page works at once, and still works if 3D cannot start
+loadScene().then(m => {
+  scene = m.createScene($('#gl'), { onPick: pick }); scene.setStill(still.matches); scene.setFrozen(at != null && !playing);
+  layout(); render(); document.documentElement.classList.add('ready');
+}).catch(e => { console.error('3D radar could not start', e); $('#empty').hidden = false; $('#empty').textContent = 'This browser could not start the 3D radar. Everything else on the page still works.'; });
+const cap = n => n[0].toUpperCase() + n.slice(1);
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function pick(n) { sel = n; try { history.replaceState(null, '', '#' + slug(n)); } catch {} render(); }
+const fromHash = () => { const n = themes().find(n => '#' + slug(n) === location.hash); if (n) { sel = n; return true; } };
+
+function layout() {
+  const W = $('#gl').clientWidth, H = $('#gl').clientHeight, wide = innerWidth > 1020, dock = $('#dock');
+  const left = wide ? $('#intro').offsetLeft - 20 : 12, right = wide ? $('#panel').offsetLeft - 20 : W - 12;
+  const top = wide ? 236 : $('#intro').offsetTop + $('#intro').offsetHeight + 16;
+  const free = { x: left, y: top, w: right - left, h: dock.offsetTop - top - 12 };
+  const dw = Math.min(free.w, 620); dock.style.width = dw + 'px'; dock.style.left = left + (free.w - dw) / 2 + 'px';
+  Object.assign($('#empty').style, { width: free.w + 'px', left: left + 'px' });
+  if (showing) Object.assign(free, { x: innerWidth > 900 ? W * .2 : 8, y: H * (innerWidth > 900 ? .15 : .3), w: innerWidth > 900 ? W * .78 : W - 16, h: H * (innerWidth > 900 ? .76 : .6) });
+  scene?.size(); scene?.setFree(free); if (!showing) { lens($('#bar')); lens(dock); }
+}
+
+// Real edge refraction for the two glass bars. Chromium only; others keep the frosted version in CSS.
+const canBend = 'userAgentData' in navigator && CSS.supports('backdrop-filter', 'blur(1px) url(#a)');
+function lens(node) {
+  if (!canBend || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  const w = node.offsetWidth, h = node.offsetHeight, id = 'lens-' + node.id; if (node.dataset.lens === w + 'x' + h) return; node.dataset.lens = w + 'x' + h;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), r = 19, edge = 17;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - w / 2 + r, qy = Math.abs(py) - h / 2 + r;
+    const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy), d = -(len + Math.min(Math.max(qx, qy), 0) - r);
+    const k = d < edge ? (1 - d / edge) ** 2 : 0, corner = len > 0;
+    const nx = corner ? ox / len : qx > qy ? 1 : 0, ny = corner ? oy / len : qx > qy ? 0 : 1, i = (y * w + x) * 4;
+    im.data[i] = 128 - Math.sign(px) * nx * k * 127; im.data[i + 1] = 128 - Math.sign(py) * ny * k * 127; im.data[i + 2] = 128; im.data[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  document.getElementById(id)?.remove();
+  const f = mk('filter', { id, x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+  f.append(mk('feImage', { href: c.toDataURL(), x: 0, y: 0, width: w, height: h, result: 'm' }), mk('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale: 46, xChannelSelector: 'R', yChannelSelector: 'G' }));
+  $('#lenses').append(f); node.style.backdropFilter = `blur(5px) url(#${id}) saturate(1.5)`;
+}
+
+// ---------- rendering ----------
+let current = [];
+function render() {
+  const st = stats(), show = visible(st.list), T = st.T;
+  if (show.length && !show.some(s => s.n === sel)) sel = show[0].n;
+  if (!themes().includes(sel)) sel = 'AI agents';
+  const s = st.list.find(x => x.n === sel), maxLast = Math.max(6, ...st.list.map(x => x.last)), maxAll = Math.max(20, ...st.list.map(x => x.a.length));
+  current = show;
+
+  if (scene) {
+    const names = themes();
+    scene.setThemes(show.map(t => {
+      const i = names.indexOf(t.n), heat = t.last / maxLast, a = i / names.length * Math.PI * 2 - 2.25, d = 3 * (.72 - .4 * heat);
+      return { name: t.n, x: Math.cos(a) * d, z: Math.sin(a) * d, h: t.last ? .12 + heat * .72 : .02, r: .13 + .24 * Math.sqrt(t.a.length / maxAll), c: heat, sel: t.n === sel ? 1 : 0 };
+    }));
+    const end = Date.now(), all = Array(60).fill(0), mine = Array(60).fill(0);
+    for (const c of db.coins) { const i = 59 - Math.floor((end - c.at) / MIN); if (i >= 0 && i < 60) { all[i]++; if (c.themes.includes(sel)) mine[i]++; } }
+    scene.setBars(all, mine, Math.max(0, 59 - Math.floor((end - T) / MIN)));
+    $('#empty').hidden = show.length > 0;
+    if (!show.length) $('#empty').textContent = view === 'watch' ? 'You are not watching a theme yet. Pick one and choose Watch theme.' : T - since < 20 * MIN ? 'Rising and fading need about 20 minutes of launches first.' : `No theme is ${view} right now.`;
+  }
+  labels(show); lead(st); panel(s, T); lanes(st); words(st); clock();
+  $('#labels').hidden = !scene;
+}
+
+function lead({ list, inHour }) {
+  const top = [...list].sort((a, b) => b.last - a.last || b.a.length - a.a.length)[0];
+  const h = top.last ? `${cap(top.n)} out in front` : inHour.length ? 'No theme is standing out yet' : 'Listening for new launches';
+  if ($('#lead').textContent !== h) $('#lead').textContent = h;
+  $('#sub').textContent = top.last ? `${top.last} in 10 minutes, ${top.trend === 'warming up' ? 'counting since you opened the page' : `against ${top.prev} in the 10 before`}. ${plural(inHour.length, 'launch')} heard this hour.` : inHour.length ? `${plural(inHour.length, 'launch')} heard so far. The radar fills in as themes start to repeat.` : 'New Pump.fun tokens appear here within seconds of launching.';
+}
+
+function labels(show) {
+  const box = $('#labels'), have = new Map([...box.children].map(b => [b.dataset.t, b]));
+  for (const s of show) {
+    let b = have.get(s.n); have.delete(s.n);
+    if (!b) { b = el('button', cap(s.n)); b.dataset.t = s.n; b.append(el('small')); b.onclick = () => pick(s.n); box.append(b); }
+    const t = s.last ? s.last + ({ rising: ' ▲', fading: ' ▼' }[s.trend] || '') : ''; b.className = s.trend; b.title = `${plural(s.last, 'launch')} in the last 10 minutes`; if (b.lastChild.textContent !== t) b.lastChild.textContent = t;
+    b.setAttribute('aria-pressed', s.n === sel); b.w = 0;
+  }
+  for (const b of have.values()) b.remove();
+}
+function place() {
+  const [W] = scene.size2, put = [], bs = [...$('#labels').children];
+  for (const b of bs) { b.s = scene.screen(b.dataset.t); if (!b.w) { b.w = b.offsetWidth; b.h = b.offsetHeight; } }
+  bs.sort((a, b) => (a.s?.y || 0) - (b.s?.y || 0));
+  const orbs = bs.map(b => b.s).filter(Boolean);
+  for (const b of bs) {
+    if (!b.s) continue;
+    const { x, y, r } = b.s, g = 5;
+    const spots = [[x - b.w / 2, y - r - b.h - g], [x + r + g, y - b.h / 2], [x - r - g - b.w, y - b.h / 2], [x - b.w / 2, y + r + g]];
+    const cost = ([l, t]) => {
+      let k = l < 4 || l + b.w > W - 4 ? 9e5 : 0;
+      for (const q of put) k += Math.max(0, Math.min(l + b.w, q[0] + q[2]) - Math.max(l, q[0])) * Math.max(0, Math.min(t + b.h, q[1] + q[3]) - Math.max(t, q[1])) * 3;
+      for (const o of orbs) if (o !== b.s) k += Math.max(0, Math.min(l + b.w, o.x + o.r) - Math.max(l, o.x - o.r)) * Math.max(0, Math.min(t + b.h, o.y + o.r) - Math.max(t, o.y - o.r));
+      return k;
+    };
+    let best = b.spot ?? 0, bc = cost(spots[best]) - 60; spots.forEach((p, i) => { const c = cost(p); if (c < bc) { bc = c; best = i; } }); b.spot = best;
+    let [l, t] = spots[best]; l = Math.min(Math.max(4, l), W - b.w - 4); put.push([l, t, b.w, b.h]);
+    b.style.transform = `translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`;
+  }
+}
+
+function panel(s, T) {
+  const P = $('#panel');
+  if (P.dataset.t !== s.n) {
+    P.dataset.t = s.n; P.replaceChildren(el('h2', cap(s.n)));
+    const big = el('div', null, 'big'), num = el('span'); num.id = 'total'; big.append(num, 'launches this hour'); P.append(big);
+    const dl = el('dl'); for (const [k, id] of [['Last 10 minutes', 'p-last'], ['10 minutes before', 'p-prev'], ['Migrated', 'p-mig'], ['From repeat creators', 'p-rep']]) { const d = el('div'), dd = el('dd'); dd.id = id; d.append(el('dt', k), dd); dl.append(d); } P.append(dl);
+    const acts = el('div', null, 'acts'), w = el('button'); w.id = 'watch';
+    w.onclick = () => { db.watch = db.watch.includes(sel) ? db.watch.filter(x => x !== sel) : [...db.watch, sel]; if (db.watch.includes(sel)) toast(`Watching ${sel}. You get an alert at ${db.alert.min} launches in 10 minutes.`); save(); render(); };
+    acts.append(w);
+    if (db.custom.includes(s.n)) { const r = el('button', 'Remove theme'); r.onclick = () => { const n = sel; db.custom = db.custom.filter(x => x !== n); db.watch = db.watch.filter(x => x !== n); db.coins.forEach(match); sel = 'AI agents'; save(); render(); }; acts.append(r); }
+    const ul = el('ul'); ul.id = 'coins'; P.append(acts, el('h3', 'Newest'), ul);
+  }
+  const by = {}; for (const c of s.a) by[c.dev] = (by[c.dev] || 0) + 1;
+  roll($('#total'), s.a.length); $('#p-last').textContent = s.last; $('#p-prev').textContent = T - since < 20 * MIN ? 'Too early' : s.prev;
+  $('#p-mig').textContent = s.a.filter(c => c.migrated).length; $('#p-rep').textContent = s.a.filter(c => c.dev && by[c.dev] > 1).length;
+  const on = db.watch.includes(s.n), w = $('#watch'); w.textContent = on ? 'Stop watching' : 'Watch theme'; w.className = on ? '' : 'solid';
+  const ul = $('#coins'); if ((canHover && ul.matches(':hover')) || ul.contains(document.activeElement)) return;
+  ul.replaceChildren(...s.a.slice(innerWidth > 1020 ? -30 : -6).reverse().map(c => {
+    const li = el('li'), real = !c.mint.startsWith('sample'), m = Math.floor((T - c.at) / MIN), id = encodeURIComponent(c.mint);
+    const link = (cls, href, label) => { const a = el(real ? 'a' : 'button', null, cls); if (real) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; } else a.onclick = () => toast('This is a sample launch, so there is no real coin to open.'); if (label) { a.title = label; a.setAttribute('aria-label', `${label}: ${c.name}`); } return a; };
+    const go = link('go', 'https://demonfuel14-prog.github.io/launch-lens/#/coin/' + id); if (!real) go.style.cssText = 'background:none;padding:0;border-radius:0;font-weight:400;text-align:left';
+    go.append(el('span', c.name), el('small', m ? m + 'm' : 'now')); go.title = 'Check in Launch Lens';
+    const out = link('ic', 'https://pump.fun/coin/' + id, 'Open on Pump.fun'); out.append(icon('M7 17 17 7M9 7h8v8'));
+    const cp = el('button', null, 'ic'); cp.title = 'Copy address'; cp.setAttribute('aria-label', `Copy address: ${c.name}`); cp.append(icon('M9 9h10v10H9zM5 15V5h10')); cp.onclick = () => real ? copy(c.mint, 'Address copied') : toast('This is a sample launch, so there is no address to copy.');
+    li.append(go, cp, out); return li;
+  }));
+  if (!s.a.length) ul.append(el('li', 'Nothing has matched this theme yet.'));
+}
+
+function lanes({ T, list }) {
+  const box = $('#lanes'), have = new Map([...box.children].map(b => [b.dataset.t, b]));
+  for (const s of list) {
+    let b = have.get(s.n); have.delete(s.n);
+    if (!b) { b = el('button', null, 'lane'); b.dataset.t = s.n; b.append(el('span', cap(s.n)), el('canvas'), el('span'), el('em')); b.onclick = () => { if (view !== 'now') setView('now'); pick(s.n); }; box.append(b); }
+    b.setAttribute('aria-pressed', s.n === sel); roll(b.children[2], s.a.length); b.children[3].textContent = s.trend[0].toUpperCase() + s.trend.slice(1); b.children[3].className = s.trend;
+    const c = b.children[1], w = c.clientWidth, h = 34, k = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = h * k; }
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+    g.fillStyle = '#1d3c43'; g.fillRect(0, h - 1, w, 1); for (let i = 0; i <= 6; i++) g.fillRect(Math.min(w - 1, i / 6 * w), h - 6, 1, 6);
+    // stack marks that share a slot so bursts stand up
+    const slot = 5, rows = {}; g.fillStyle = s.n === sel ? '#5ee6c9' : '#ffb35c';
+    for (const x of s.a) { const i = Math.floor((1 - (T - x.at) / (60 * MIN)) * w / slot), y = rows[i] = (rows[i] || 0) + 1; if (y < 7) g.fillRect(i * slot, h - 2 - y * 5, 3.4, 3.6); }
+  }
+  for (const b of have.values()) b.remove();
+}
+
+function words({ inHour, T }) {
+  const miss = inHour.filter(c => !c.themes.length), by = {};
+  for (const c of miss) for (const w of new Set((c.words || c.name).toLowerCase().match(/[a-z]{3,16}/g) || [])) if (!STOP.has(w)) (by[w] ??= []).push(c);
+  // Skip a word when most of its launches already belong to a bigger word on the list
+  const taken = new Set(), top = [];
+  for (const [w, list] of Object.entries(by).filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length)) {
+    if (top.length === 5) break; if (list.filter(c => taken.has(c)).length > list.length * .6) continue;
+    list.forEach(c => taken.add(c)); top.push([w, list]);
+  }
+  $('#missed').textContent = miss.length ? `${miss.length} of ${plural(inHour.length, 'launch')} matched no theme. These are the words that keep turning up in them.` : 'Words that keep turning up in launches outside every theme are listed here.';
+  const box = $('#found'), k = top.map(([w, l]) => w + l.length).join(); if (box.dataset.k === k && box.children.length || (canHover && box.matches(':hover')) || box.contains(document.activeElement)) return; box.dataset.k = k;
+  box.replaceChildren(...(top.length ? top.map(([w, l]) => {
+    const li = el('li'), t = el('div'), fresh = l.filter(c => T - c.at < 10 * MIN).length, n = el('div', l.length, fresh ? 'n up' : 'n'), b = el('button', 'Track');
+    t.append(el('b', w), el('small', [...new Set(l.map(c => c.name))].slice(0, 3).join(', '))); n.append(el('small', fresh ? `${fresh} in 10 min` : 'quiet now'));
+    b.setAttribute('aria-label', `Track ${w}`); b.onclick = () => track(w); li.append(t, n, b); return li;
+  }) : [el('li', 'Nothing has come up three times yet.', 'none')]));
+}
+
+function clock() {
+  const ago = Math.round((Date.now() - now()) / MIN), r = $('#time'), t = at == null ? 60 : Math.max(0, 60 - (Date.now() - at) / MIN);
+  if (document.activeElement !== r || at == null || playing) r.value = t; r.style.setProperty('--p', t / 60 * 100 + '%');
+  const txt = at == null ? 'Now' : ago < 1 ? 'Just now' : ago + ' min ago'; $('#when').textContent = txt; r.setAttribute('aria-valuetext', txt);
+  $('#pause').textContent = at == null || playing ? 'Pause' : 'Back to now'; $('#replay').textContent = playing ? 'Stop replay' : 'Replay hour';
+  const src = { live: 'Live', sample: 'Sample data, not real launches', connecting: 'Connecting to the launch feed', down: down.text }[mode];
+  $('#status span').textContent = playing ? `Replaying${mode === 'sample' ? ' sample data' : ''}` : at != null && mode === 'live' ? 'Paused. New launches are still being collected.' : src;
+  document.documentElement.dataset.mode = mode; $('#sample').hidden = mode !== 'down' && mode !== 'connecting' || db.coins.length > 0;
+}
+
+// ---------- time ----------
+let cursor = 0;
+function setTime(t) { at = t; scene?.setFrozen(at != null && !playing); }
+$('#pause').onclick = () => { if (playing) { playing = false; setTime(at); } else setTime(at == null ? Date.now() : null); render(); };
+$('#replay').onclick = () => { if (playing) { playing = false; setTime(null); } else { playing = true; const first = db.coins[0]?.at ?? Date.now(); setTime(Math.max(Date.now() - 60 * MIN, first)); cursor = at; } render(); };
+$('#time').oninput = e => { playing = false; const v = +e.target.value; setTime(v >= 60 ? null : Date.now() - (60 - v) * MIN); render(); };
+
+// ---------- launches ----------
+let due = 0; const later = () => due ||= setTimeout(() => { due = 0; render(); save(); }, 1200);
+function add(d) {
+  if (!d.mint || seen.has(d.mint)) return; seen.add(d.mint);
+  const words = `${d.name || ''} ${d.symbol || ''}`;
+  const c = { mint: String(d.mint), name: String(d.name || d.symbol || 'Unnamed').slice(0, 40), text: words, words, dev: d.traderPublicKey, at: d.at || Date.now() };
+  match(c); db.coins.push(c);
+  const cut = Date.now() - 60 * MIN; while (db.coins.length > 4000 || db.coins[0]?.at < cut) seen.delete(db.coins.shift().mint);
+  if (d.at) return;
+  if (at == null) trail(c); alerts(c);
+  if (typeof d.uri === 'string' && d.uri.startsWith('https://')) fetch(d.uri, { signal: AbortSignal.timeout(6000) }).then(r => r.json()).then(j => { c.text += ' ' + String(j.description || '').slice(0, 300); const had = c.themes.length; match(c); if (c.themes.length > had) { if (at == null) trail(c); alerts(c); later(); } }).catch(() => {});
+  later();
+}
+function trail(c) { const t = c.themes.filter(n => current.some(s => s.n === n)); if (t.length) t.forEach(n => scene?.launch(n, n === sel)); else scene?.launch(null); }
+function alerts(c) {
+  for (const n of c.themes) if (db.watch.includes(n) && Date.now() - (alerted[n] || 0) > 10 * MIN) {
+    const k = db.coins.filter(x => x.themes.includes(n) && Date.now() - x.at < 10 * MIN).length;
+    if (k >= db.alert.min) { alerted[n] = Date.now(); const m = `${n}: ${k} launches in the last 10 minutes`; toast(m); if (db.alert.sound) ping(); if (db.alert.note && document.hidden) try { new Notification('Narrative Radar', { body: m, tag: n }); } catch {} }
+  }
+}
+
+// ---------- feed ----------
+const down = { text: '' }, preview = 'preview' in document.documentElement.dataset; let wait = 0;
+function connect() {
+  let ws; try { ws = new WebSocket('wss://pumpportal.fun/api/data'); } catch { return lost(); }
+  // A blocked connection may never report back, so give up on it after a while
+  const giveUp = setTimeout(() => { ws.onopen = ws.onclose = null; ws.close(); lost(); }, preview ? 2500 : 10000);
+  ws.onopen = () => { clearTimeout(giveUp); if (wait) since = Date.now(); wait = 0; if (mode === 'sample') stopSample(); mode = 'live'; for (const method of ['subscribeNewToken', 'subscribeMigration']) ws.send(JSON.stringify({ method })); render(); };
+  ws.onclose = () => { clearTimeout(giveUp); lost(); };
+  ws.onmessage = e => { let d; try { d = JSON.parse(e.data); } catch { return; } if (!d.mint) return; if (d.txType === 'create') add(d); else { const c = db.coins.find(c => c.mint === d.mint); if (c) { c.migrated = true; later(); } } };
+}
+function lost() {
+  wait = Math.min((wait || 2500) * 2, 60000); down.text = `Feed disconnected. Trying again in ${wait / 1000} seconds.`; setTimeout(connect, wait);
+  if (mode === 'sample') return;
+  mode = 'down';
+  // Only the preview build falls back to sample data by itself. The real site asks first.
+  if (preview && !db.coins.length) startSample(); else render();
+}
+
+// ---------- sample data (always labelled, never saved) ----------
+let sampleTimer, kept = null;
+const POOL = {
+  'AI agents': ['Agent Marmalade', 'Neural Noodle', 'Tiny LLM', 'Sleepy Agent', 'Desk Bot', 'Agent of Tuesday', 'Gossip Bot', 'Neural Toast'],
+  'Robots': ['Laundry Robot', 'Mech Hamster', 'Robot Uncle', 'Rusty Droid', 'Robot Recital'], 'Quantum': ['Quantum Sock', 'Qubit Soup', 'Quantum Laundry', 'ZK Sandwich'],
+  'Animals': ['Tax Cat', 'Frog With Keys', 'Bear Accountant', 'Fish On Land', 'Dog At Desk', 'Bird Lawyer', 'Cat Mayor'], 'Politics': ['Vote Potato', 'Election Goose', 'President Pickle'],
+  'Games': ['Pixel Farmer', 'Side Quest', 'Arcade Dust', 'Quest For Lunch'],
+  '': ['Pizza Friday', 'Cold Pizza', 'Pizza Committee', 'Ramen Hour', 'Midnight Ramen', 'Cozy Sweater', 'Cozy Season', 'Lost Umbrella', 'Umbrella Club', 'Grandma Radio', 'Radio Silence', 'Moon Ladder', 'Moon Parking', 'Moon Rent', 'Beige Wall', 'Left Shoe', 'Tuesday', 'Wet Sock', 'Loud Spoon', 'Velvet Brick', 'Soup Theory', 'Snow Tires']
+};
+// launches per minute for each theme, m minutes ago
+const RATE = { 'AI agents': m => .5 + 3.1 * Math.exp(-m / 13), 'Robots': m => .45 + .8 * Math.exp(-((m - 30) ** 2) / 60), 'Quantum': m => .15 + 2.3 * Math.exp(-((m - 21) ** 2) / 70), 'Animals': () => 1.75, 'Politics': m => .25 + .5 * Math.exp(-((m - 48) ** 2) / 50), 'Games': m => .7 + .35 * Math.sin(m / 6), '': () => 7 };
+let sn = 0;
+function fake(theme, when) { const p = POOL[theme]; add({ mint: 'sample' + sn++, name: p[Math.random() * p.length | 0], traderPublicKey: 'maker' + (Math.random() * 420 | 0), at: when }); if (when && Math.random() < .03) db.coins.at(-1).migrated = true; }
+function startSample() {
+  kept = db.coins; db.coins = []; mode = 'sample'; since = Date.now() - 60 * MIN;
+  const all = []; for (const t in RATE) for (let m = 59.8; m > .1; m -= .25) if (Math.random() < RATE[t](m) / 4) all.push([Date.now() - (m - Math.random() * .1) * MIN, t]);
+  all.sort((a, b) => a[0] - b[0]).forEach(([w, t]) => fake(t, w));
+  const tick = () => { let r = Math.random() * Object.values(RATE).reduce((s, f) => s + f(0), 0); for (const t in RATE) if ((r -= RATE[t](0)) <= 0) { fake(t); break; } sampleTimer = setTimeout(tick, 900 + Math.random() * 2600); };
+  tick(); render();
+}
+function stopSample() { clearTimeout(sampleTimer); db.coins = kept || []; since = Date.now(); playing = false; setTime(null); }
+$('#sample').onclick = startSample;
+
+// ---------- controls ----------
+function setView(v) { view = v; document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { setView(b.dataset.v); render(); });
+function track(w) {
+  w = w.trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9 ]{1,19}$/.test(w)) return toast('Use 2 to 20 letters or numbers.');
+  if (themes().some(n => n.toLowerCase() === w)) return toast(`${w} is already a theme.`);
+  if (db.custom.length > 3) return toast('You can track 4 words of your own. Remove one first.');
+  db.custom.push(w); db.coins.forEach(match); setView('now'); sel = w; $('#word').value = ''; document.activeElement?.blur?.(); save(); render(); toast(`Tracking ${w}`);
+}
+$('#add').onsubmit = e => { e.preventDefault(); track($('#word').value); };
+let ac; function ping() {
+  if (!ac) return; const t = ac.currentTime;
+  [[660, 0], [990, .09]].forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(f, t + d); o.frequency.exponentialRampToValueAtTime(f * .985, t + d + .9); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.09, t + d + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d + 1); o.connect(g).connect(ac.destination); o.start(t + d); o.stop(t + d + 1.05); });
+}
+const audio = () => { try { ac ??= new AudioContext(); ac.resume(); } catch {} };
+addEventListener('pointerdown', () => { if (db.alert.sound) audio(); }, { once: true });
+function icon(d) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; }
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); return true; } catch {}
+  const t = el('textarea', text); t.style.cssText = 'position:fixed;opacity:0'; ($('dialog[open]') || document.body).append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove();
+  toast(ok ? done : 'Your browser blocked copying.'); return ok;
+}
+
+// Alerts. Phone browsers do not let a page send notifications, so that switch is for computers only
+if (touch || !('Notification' in self)) $('#a-note-row').hidden = true;
+function alertBox() {
+  document.querySelectorAll('[name=min]').forEach(r => r.checked = +r.value === db.alert.min);
+  $('#a-sound').checked = db.alert.sound; $('#a-note').checked = db.alert.note && self.Notification?.permission === 'granted';
+  $('#a-list').replaceChildren(...(db.watch.length ? db.watch.map(n => { const b = el('button', 'Stop ' + n); b.onclick = () => { db.watch = db.watch.filter(x => x !== n); save(); alertBox(); render(); }; return b; }) : ['You are not watching a theme yet. Pick one on the radar and choose Watch theme.']));
+}
+$('#alertbox').addEventListener('beforetoggle', e => { $('#a-msg').textContent = ''; if (e.newState === 'open') alertBox(); });
+document.querySelectorAll('[name=min]').forEach(r => r.onchange = () => { db.alert.min = +r.value; alerted = {}; save(); });
+$('#a-sound').onchange = e => { db.alert.sound = e.target.checked; if (db.alert.sound) { audio(); ping(); } save(); };
+$('#a-note').onchange = async e => {
+  const want = e.target.checked; let p = 'denied'; if (want) { try { p = await Notification.requestPermission(); } catch {} }
+  db.alert.note = want && p === 'granted'; e.target.checked = db.alert.note; $('#a-msg').textContent = want && !db.alert.note ? 'Your browser is blocking notifications for this page.' : ''; save();
+};
+
+// Share card
+async function shareCard() {
+  const { list, inHour, T } = stats(), top = [...list].filter(s => s.last).sort((a, b) => b.last - a.last).slice(0, 4), sample = mode === 'sample';
+  await document.fonts.ready; const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const g = c.getContext('2d');
+  g.fillStyle = '#050d11'; g.fillRect(0, 0, 1600, 900); if (scene) g.drawImage(scene.capture(1600, 900, { x: 620, y: 150, w: 950, h: 640 }), 0, 0);
+  const text = (s, x, y, size, col, weight = 400, sp = '0px') => { g.font = `${weight} ${size}px Sora, sans-serif`; g.letterSpacing = sp; g.fillStyle = col; g.fillText(s, x, y); };
+  text('Narrative Radar', 80, 108, 30, '#eaf6f4', 600, '-.5px');
+  let y = 250; const words = $('#lead').textContent.replace(' out in front', ' out\u00a0in\u00a0front').split(' '); let line = ''; g.font = '500 82px Sora, sans-serif'; g.letterSpacing = '-3px';
+  for (const w of [...words, null]) { if (w === null || g.measureText(line + w).width > 640) { text(line.trim(), 76, y, 82, '#eaf6f4', 500, '-3px'); y += 88; line = ''; } if (w) line += w + ' '; }
+  y += 24; const max = top[0]?.last || 1;
+  for (const s of top) { text(cap(s.n), 80, y, 27, '#eaf6f4', 500); g.fillStyle = '#1d3c43'; g.fillRect(80, y + 16, 380, 5); g.fillStyle = s === top[0] ? '#5ee6c9' : '#ffb35c'; g.fillRect(80, y + 16, 380 * s.last / max, 5); text(String(s.last), 480, y + 21, 27, '#a3c4c1', 500); y += 66; }
+  const when = new Date(T).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  text(sample ? 'Sample data, not real launches' : `Pump.fun launches in the 10 minutes to ${when}`, 80, 836, 24, sample ? '#ffb35c' : '#a3c4c1');
+  return { c, post: `${sample ? 'Sample data: ' : ''}${$('#lead').textContent} on Narrative Radar.${top.length ? ' Last 10 minutes: ' + top.map(s => `${cap(s.n)} ${s.last}`).join(', ') + '.' : ''}` };
+}
+$('#share').onclick = async () => {
+  const { c, post } = await shareCard(), url = SITE + '#' + slug(sel), boxed = self !== top;
+  $('#card-img').src = $('#card-save').href = c.toDataURL('image/png'); $('#card-img').alt = post;
+  $('#card-post').href = 'https://x.com/intent/post?' + new URLSearchParams({ text: post, url }); $('#card-copy').onclick = async () => { $('#card-msg').textContent = await copy(`${post} ${url}`, 'Text copied') ? 'Text copied.' : 'Your browser blocked copying.'; };
+  $('#card-save').hidden = boxed;
+  const file = await new Promise(r => c.toBlob(b => r(new File([b], 'narrative-radar.png', { type: 'image/png' })), 'image/png'));
+  const native = $('#card-native'); native.hidden = !(touch && navigator.canShare?.({ files: [file] })); $('#card-post').classList.toggle('solid', native.hidden);
+  native.onclick = () => navigator.share({ files: [file], text: `${post} ${url}` }).catch(() => {});
+  $('#card-msg').textContent = boxed ? 'To save the image here, right-click it or press and hold.' : ''; $('#card').showModal();
+};
+$('#card-x').onclick = () => $('#card').close(); $('#card').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
+
+// Presentation view: radar only, moving through the busiest themes
+function present(on) {
+  showing = on; turnAt = performance.now(); document.documentElement.classList.toggle('show', on); $('#leave').hidden = !on; scrollTo(0, 0);
+  if (on) { setView('now'); document.documentElement.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (!on) $('#dock').style.width = ''; layout(); render(); if (!on) $('#present').focus({ preventScroll: true });
+}
+$('#present').onclick = () => present(true); $('#leave').onclick = () => present(false);
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && showing) present(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && showing) present(false); });
+
+// The project's own coin
+function coin() {
+  const box = $('#coin-acts'), ca = el('div'); ca.id = 'ca';
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(COIN.mint)) {
+    $('#coin-p').textContent = 'There is no coin yet. When there is one, its contract address will be on this page first. Treat any address you see before then as fake.';
+    ca.append(el('span', 'Contract'), el('code', 'Not launched')); return box.replaceChildren(ca);
+  }
+  $('#coin-h').textContent = COIN.ticker ? '$' + COIN.ticker : 'The radar’s own coin'; $('#coin-p').textContent = 'This is the only official address. Check it matches before you buy, wherever you found the link.';
+  const cp = el('button', 'Copy'); cp.onclick = () => copy(COIN.mint, 'Address copied'); ca.append(el('span', 'Contract'), el('code', COIN.mint), cp);
+  const link = (t, u, cls = '') => { const a = el('a', t, 'btn ' + cls); a.href = u + COIN.mint; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  box.replaceChildren(ca, link('View on Pump.fun', 'https://pump.fun/coin/', 'solid'), link('Price chart', 'https://dexscreener.com/solana/'), link('Check holders', 'https://solscan.io/token/'), link('Safety check', 'https://demonfuel14-prog.github.io/launch-lens/#/coin/'));
+}
+
+// ---------- loop ----------
+let last = 0, onScreen = true, lastR = 0;
+new IntersectionObserver(e => { onScreen = e[0].isIntersecting; last = 0; }).observe($('#gl'));
+function frame(t) {
+  requestAnimationFrame(frame);
+  const raw = last ? t - last : 16, dt = Math.min(raw, 50) / 1000; last = t;
+  if (playing) {
+    at += Math.min(raw, 1000) * 60 * MIN / 24000; // one hour in 24 seconds
+    let grey = 0; for (const c of db.coins) if (c.at > cursor && c.at <= at && (c.themes.length || grey++ < 1)) trail(c); cursor = at;
+    if (at >= Date.now()) { playing = false; setTime(null); render(); } else if (t - lastR > 160) { lastR = t; render(); }
+  }
+  if (!onScreen || !scene) return;
+  scene.render(dt); if (!document.hidden) scene.watch(raw); place();
+  if (showing && t - turnAt > 9000) { turnAt = t; const n = [...current].filter(s => s.last).sort((a, b) => b.last - a.last); if (n.length) { sel = n[(n.findIndex(s => s.n === sel) + 1) % n.length].n; render(); } }
+}
+const motion = () => scene?.setStill(still.matches); still.addEventListener('change', motion); motion();
+const ro = new ResizeObserver(() => { layout(); render(); }); ro.observe($('#stage')); ro.observe($('#intro'));
+addEventListener('scroll', () => $('#bar').classList.toggle('small', scrollY > $('#stage').offsetHeight * .5), { passive: true });
+addEventListener('keydown', e => { if (e.target.closest('input,dialog,[popover]')) return; if (e.key === 'ArrowLeft') scene?.turn(-.25); if (e.key === 'ArrowRight') scene?.turn(.25); });
+setInterval(() => { if (at == null) render(); }, 15000);
+db.coins.forEach(match); fromHash(); addEventListener('hashchange', () => fromHash() && render()); coin(); render(); layout(); connect(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
