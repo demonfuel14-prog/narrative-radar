@@ -189,7 +189,7 @@ const BASE = {
 const STOP = new Set('the and for you your with this that coin token sol solana pump fun meme official just not are was from our its his her all new one inc dao'.split(' '));
 
 
-const DEF={'AI agents':'AI, chatbots and agents','Robots':'Robots, mechs and androids','Quantum':'Quantum computers, privacy and Zcash','Animals':'Dogs, cats, frogs and other creatures','Politics':'Trump, Elon, elections and votes','Games':'Video games, pixels and arcades'};
+const DEF={'AI agents':'AI, chatbots and agents','Robots':'Robots, mechs and androids','Quantum':'Quantum, privacy and Zcash','Animals':'Dogs, cats, frogs and other creatures','Politics':'Trump, Elon, elections and votes','Games':'Video games, pixels and arcades'};
 const cap=n=>n[0].toUpperCase()+n.slice(1),low=n=>n==='AI agents'?n:n.toLowerCase(),def=n=>DEF[n]||`Coins that mention “${n}”`,plural=(n,w)=>`${n} ${w}${n===1?'':w.endsWith('h')?'es':'s'}`,slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
 /* ---- state ---- */
@@ -209,7 +209,7 @@ let Q={},ord=[],inHour=[],maxTen=6,maxMin=3;
 function compute(){const T=now(),mn=Math.floor(T/MIN),warm=T-since<20*MIN;inHour=db.coins.filter(c=>c.at<=T&&T-c.at<60*MIN);const old=Q;Q={};maxMin=3;
  for(const n of themes()){const a=inHour.filter(c=>c.themes.includes(n)),L=a.filter(c=>T-c.at<10*MIN),b=warm?null:a.filter(c=>T-c.at>=10*MIN&&T-c.at<20*MIN).length,k=L.length,bins=new Uint16Array(60);for(const c of a){const j=mn-Math.floor(c.at/MIN);if(j>=0&&j<60)bins[j]++}for(const v of bins)if(v>maxMin)maxMin=v;
   const devs=L.map(c=>c.dev).filter(Boolean),[,oc]=top1(devs),[w,wc]=top1(L.flatMap(inName).filter(w=>!n.toLowerCase().startsWith(w.slice(0,4)))),mk=new Set(devs).size,one=k>=4&&oc/k>=.5,word=k>=3&&wc/k>=.4,dir=b==null?0:k>b*1.25+.9?1:b>k*1.25+.9?-1:0,last=a.at(-1);
-  const why=!k?(last?`Last one ${ago((T-last.at)/MIN)}`:'Nothing yet'):one?`One creator made ${oc} of the ${k}`:word?`“${w}” is in ${wc} of ${k} names`:k===1?`Just “${last.name}” so far`:mk>1?`${mk} creators, no shared word`:'All from one creator';
+  const why=!k?(last?`Last one ${ago((T-last.at)/MIN)}`:'Nothing yet'):one?(oc===k?`All ${k} from one creator`:`One creator made ${oc} of the ${k}`):word?`“${w}” is in ${wc} of ${k} names`:k===1?`Just “${last.name}” so far`:mk>1?`${mk} creators, no shared word`:'All from one creator';
   Q[n]={n,a,L,k,b,w,wc,oc,mk,one,word,dir,why,bins,mig:a.filter(c=>c.migrated).length}}
  maxTen=Math.max(6,...Object.values(Q).map(q=>q.k));const o=themes().sort((x,y)=>Q[y].k-Q[x].k||Q[y].a.length-Q[x].a.length||(ord.indexOf(x)+99)%99-(ord.indexOf(y)+99)%99);ord=o}
 
